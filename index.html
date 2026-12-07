@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#0F172A" />
+  <title>강남 전세 레이더 v2</title>
+
+  <!-- Pretendard Font -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              800: '#1E293B',
+              900: '#0F172A',
+              950: '#090E1A',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 76px; /* Space for mobile bottom nav */
+    }
+    @media (min-width: 768px) {
+      body { padding-bottom: 24px; }
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+    .animate-pulse-dot {
+      animation: pulse-dot 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .toast-enter {
+      animation: slideUp 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ==================== DARK NAVY APP HEADER ==================== -->
+  <header class="sticky top-0 z-30 bg-navy-900 text-white shadow-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5">
+      <div class="flex items-center justify-between gap-3">
+        <!-- Brand -->
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-emerald-300 shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-4a2 2 0 012-2h2a2 2 0 012 2v4M9 10h.01M15 10h.01M9 14h.01M15 14h.01" />
+            </svg>
+          </div>
+          <div class="truncate">
+            <div class="flex items-center gap-2">
+              <h1 class="text-base sm:text-lg font-extrabold tracking-tight truncate">강남 전세 레이더 <span class="text-emerald-400 text-xs font-bold">v2</span></h1>
+            </div>
+            <!-- Sync Status Badge -->
+            <div class="flex items-center gap-1.5 mt-0.5">
+              <span id="syncStatusDot" class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse-dot shrink-0"></span>
+              <span id="syncStatusText" class="text-[11px] text-slate-300 truncate">데이터 확인 중...</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Header Actions -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="openFavModalBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 active:scale-95 text-xs font-semibold text-white border border-white/15 transition">
+            <svg class="w-3.5 h-3.5 text-amber-400" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+            </svg>
+            <span class="hidden sm:inline">관심동네 관리</span>
+            <span id="favCountPill" class="px-1.5 py-0.2 rounded-md bg-amber-400/20 text-amber-300 text-[11px] font-bold">3</span>
+          </button>
+
+          <button id="refreshDataBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-navy-950 text-xs font-bold shadow-sm transition">
+            <svg id="refreshIcon" class="w-3.5 h-3.5 transition-transform duration-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span class="hidden sm:inline">새로고침</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Desktop Top Navigation Tabs & Global Filter Toggle -->
+      <div class="mt-3 pt-2.5 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
+        <!-- Desktop Tabs -->
+        <nav class="hidden md:flex items-center gap-1">
+          <button data-tab="briefing" class="desktop-tab px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-navy-900 transition">⭐ 관심동네 브리핑</button>
+          <button data-tab="chart" class="desktop-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/10 transition">📈 5년·3개월 시세</button>
+          <button data-tab="listings" class="desktop-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/10 transition">🏠 네이버 매물·괴리</button>
+          <button data-tab="guide" class="desktop-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/10 transition">📑 세금·압구정 재건축</button>
+        </nav>
+
+        <!-- Global Scope Filter Toggle -->
+        <div class="inline-flex bg-navy-950/70 p-0.5 rounded-xl border border-white/10 w-full md:w-auto">
+          <button id="scopeFavBtn" type="button" class="flex-1 md:flex-none px-3 py-1 rounded-lg text-xs font-bold bg-emerald-500 text-navy-950 transition">
+            ⭐ 내 관심동네만 보기
+          </button>
+          <button id="scopeAllBtn" type="button" class="flex-1 md:flex-none px-3 py-1 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition">
+            강남구 전체 보기
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-5 space-y-6">
+
+    <!-- TAB 1: ⭐ 내 관심동네 브리핑 (Watchlist Dashboard) -->
+    <section id="tab-briefing" class="tab-panel space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-navy-900 flex items-center gap-1.5">
+            <span>⭐ 내 관심동네 브리핑</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">등록한 강남구 동네의 84㎡ 평균 전세가, 3개월 변동, 최신 실거래 및 네이버 매물 바로가기</p>
+        </div>
+        <button id="openFavModalBtn2" type="button" class="self-start sm:self-auto inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:border-navy-900 text-xs font-bold text-navy-900 shadow-sm transition">
+          + 관심동네 추가/편집
+        </button>
+      </div>
+
+      <!-- Watchlist Cards Grid -->
+      <div id="watchlistCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Recent Actual Transactions Snapshot (from gangnam_data.json or baseline) -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+        <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+          <div>
+            <h3 class="text-sm sm:text-base font-bold text-navy-900">최근 신고된 전월세 실거래</h3>
+            <p class="text-xs text-slate-500 mt-0.5">국토부 실거래가 기준 (GitHub 자동화 연동 시 매일 오전 8시 누적)</p>
+          </div>
+          <span id="txCountBadge" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold">0건</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200/70 text-[11px] font-bold text-slate-500">
+                <th class="py-3 pl-5 pr-2">계약일</th>
+                <th class="py-3 px-2">동네 / 단지명</th>
+                <th class="py-3 px-2">전용면적 / 층</th>
+                <th class="py-3 pl-2 pr-5 text-right">보증금 / 월세</th>
+              </tr>
+            </thead>
+            <tbody id="recentTxTableBody" class="divide-y divide-slate-100">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: 📈 5년 장기 & 최근 3개월 시세 차트 -->
+    <section id="tab-chart" class="tab-panel hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-lg font-extrabold text-navy-900">
+              <span id="chartSelectedDongTitle">압구정동</span> 시세 추이 및 호가 비교
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">매매·전세 실거래가(좌축, 억원), 네이버 호가 평균(점선), 전세가율(우축, %)</p>
+          </div>
+
+          <!-- 5Y / 3M Toggle -->
+          <div class="inline-flex bg-slate-100 p-1 rounded-xl self-start sm:self-auto">
+            <button id="btnChart5Y" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-navy-900 shadow-sm transition">
+              최근 5년 (2022~2026)
+            </button>
+            <button id="btnChart3M" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-500 hover:text-navy-900 transition">
+              최근 3개월 (2026.10~12)
+            </button>
+          </div>
+        </div>
+
+        <!-- Neighborhood Pills for Chart -->
+        <div id="chartDongPills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-3 mb-3 border-b border-slate-100">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Chart Canvas -->
+        <div class="relative w-full h-[290px] sm:h-[360px]">
+          <canvas id="trendChartCanvas"></canvas>
+        </div>
+
+        <!-- Momentum Summary -->
+        <div class="mt-4 p-4 rounded-xl bg-slate-50 border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="text-[11px] font-bold text-navy-900 uppercase tracking-wider">최근 3개월 모멘텀 분석</div>
+            <p id="chartMomentumNote" class="text-xs sm:text-sm text-slate-700 mt-1 leading-relaxed"></p>
+          </div>
+          <a id="chartNaverLink" href="#" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center justify-center gap-1 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">
+            <span>네이버 최신 전세 매물 ↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: 🏠 네이버 매물 호가 괴리 분석기 -->
+    <section id="tab-listings" class="tab-panel hidden space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-navy-900">네이버 매물 호가 괴리 분석기</h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">최근 3개월 실거래 평균 대비 호가 차이를 자동 계산해 급매·저평가 여부를 판별합니다.</p>
+        </div>
+        <button id="openAddListingBtn" type="button" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 active:scale-95 text-white text-xs sm:text-sm font-bold shadow-sm transition shrink-0">
+          <span>+ 네이버 매물 직접 추가</span>
+        </button>
+      </div>
+
+      <!-- Listing Cards (Mobile-friendly & Desktop Grid) -->
+      <div id="listingsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Populated dynamically -->
+      </div>
+
+      <div id="emptyListingsMsg" class="hidden bg-white rounded-2xl border border-slate-200 p-10 text-center">
+        <p class="text-sm font-bold text-slate-700">현재 선택된 동네에 등록된 매물이 없습니다.</p>
+        <p class="text-xs text-slate-500 mt-1">'강남구 전체 보기'로 전환하거나 '+ 네이버 매물 직접 추가'로 매물을 등록해 보세요.</p>
+      </div>
+    </section>
+
+    <!-- TAB 4: 📑 세금 이슈 & 압구정 재건축 가이드 -->
+    <section id="tab-guide" class="tab-panel hidden space-y-6">
+
+      <!-- 1. Apgujeong Reconstruction Move-Out Guide -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+        <div class="p-5 border-b border-slate-100 bg-navy-900 text-white">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <span class="inline-block px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[11px] font-bold mb-1">압구정 전세 입주 가이드</span>
+              <h2 class="text-base sm:text-lg font-extrabold">압구정 재건축(1~6구역) 예상 이주 시기 & 거주 가능 기간</h2>
+            </div>
+          </div>
+          <p class="text-xs text-slate-300 mt-1">2026년 12월 기준 · 지금(2027년 초) 전세 입주 시 관리처분인가 및 이주 전까지 살 수 있는 예상 기간</p>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold text-slate-500">
+                <th class="py-3 pl-5 pr-2">구역</th>
+                <th class="py-3 px-2">대표 단지</th>
+                <th class="py-3 px-2">현재 진행 단계</th>
+                <th class="py-3 px-2">예상 이주 시기</th>
+                <th class="py-3 pl-2 pr-5">예상 거주 기간</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr class="hover:bg-slate-50">
+                <td class="py-3.5 pl-5 pr-2 font-extrabold text-rose-600 whitespace-nowrap">2구역 (최속)</td>
+                <td class="py-3.5 px-2 font-semibold text-navy-900">신현대 (9·11·12차)</td>
+                <td class="py-3.5 px-2 text-slate-600">통합심의 통과 · 사업시행인가 신청</td>
+                <td class="py-3.5 px-2 font-bold text-rose-600 whitespace-nowrap">2029년 전후</td>
+                <td class="py-3.5 pl-2 pr-5"><span class="px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 text-xs font-bold">2~3년 (갱신 불확실)</span></td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-3.5 pl-5 pr-2 font-extrabold text-amber-600 whitespace-nowrap">4구역</td>
+                <td class="py-3.5 px-2 font-semibold text-navy-900">현대8차, 한양3·4·6차</td>
+                <td class="py-3.5 px-2 text-slate-600">시공사 선정 완료 · 인허가 진행</td>
+                <td class="py-3.5 px-2 font-bold text-amber-700 whitespace-nowrap">2029~2030년</td>
+                <td class="py-3.5 pl-2 pr-5"><span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 text-xs font-bold">2~4년 (기본 2년 안전)</span></td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-3.5 pl-5 pr-2 font-extrabold text-navy-900 whitespace-nowrap">3·5구역</td>
+                <td class="py-3.5 px-2 font-semibold text-navy-900">현대1~7차, 한양1·2차</td>
+                <td class="py-3.5 px-2 text-slate-600">통합심의 및 사업시행인가 준비</td>
+                <td class="py-3.5 px-2 font-bold text-navy-900 whitespace-nowrap">2030년 이후</td>
+                <td class="py-3.5 pl-2 pr-5"><span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold">3~4년 이상 (2+2 기대)</span></td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-3.5 pl-5 pr-2 font-extrabold text-emerald-700 whitespace-nowrap">1·6구역</td>
+                <td class="py-3.5 px-2 font-semibold text-navy-900">미성1·2차, 한양5·7·8차</td>
+                <td class="py-3.5 px-2 text-slate-600">시공사 선정 전 초기 단계</td>
+                <td class="py-3.5 px-2 font-bold text-emerald-700 whitespace-nowrap">2031~2032년+</td>
+                <td class="py-3.5 pl-2 pr-5"><span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold">4~6년+ (장기 안정)</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="px-5 py-3 bg-slate-50 border-t border-slate-100 text-xs text-slate-600">
+          💡 <strong>계약 팁:</strong> 관리처분인가 이후에는 집주인이 계약갱신청구권을 거절할 수 있으며, 구축 특성상 <strong>누수·배관·보일러 수선 특약</strong>을 반드시 명시하세요.
+        </div>
+      </div>
+
+      <!-- 2. Dec 2026 Tax Issues -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 space-y-3.5">
+        <div>
+          <h2 class="text-base sm:text-lg font-extrabold text-navy-900">2026년 12월 부동산 세금 · 정책 핵심 이슈</h2>
+          <p class="text-xs text-slate-500 mt-0.5">강남 전세 세입자 관점에서 반드시 챙겨야 할 3가지 세제 변화</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+            <span class="inline-block px-2 py-0.5 rounded text-[11px] font-bold bg-rose-100 text-rose-700 mb-2">전세 매물 축소 변수</span>
+            <h3 class="text-sm font-bold text-navy-900">1주택 실거주 중심 장특공제 개편</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">보유 공제가 축소되고 실거주 공제가 강화되면서, 강남 고가 1주택자가 직접 입주하려는 수요가 늘어 순수 전세 매물이 줄어들 수 있습니다.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+            <span class="inline-block px-2 py-0.5 rounded text-[11px] font-bold bg-amber-100 text-amber-700 mb-2">반전세화 가속</span>
+            <h3 class="text-sm font-bold text-navy-900">비거주 종부세 부담 확대</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">임대인의 보유세 부담이 커지면서 순수 전세 대신 보증부 월세(반전세)로 돌리는 추세입니다. 전월세 전환율(5%)로 총 주거비용을 비교하세요.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+            <span class="inline-block px-2 py-0.5 rounded text-[11px] font-bold bg-emerald-100 text-emerald-700 mb-2">보증보험·특약 필수</span>
+            <h3 class="text-sm font-bold text-navy-900">다주택자 양도세 중과 한시 완화</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">2027~2028년 매도를 노리는 임대인의 급매 전세가 나올 수 있습니다. 계약 전 임대인 매도 계획과 HUG/SGI 보증보험 가입 가능 여부를 꼭 확인하세요.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Auto-fetched News Feed -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-sm sm:text-base font-bold text-navy-900">최신 강남 전세 · 세금 뉴스 피드</h3>
+          <span id="newsSourceBadge" class="text-[11px] font-semibold text-slate-400">기본 큐레이션</span>
+        </div>
+        <ul id="newsList" class="divide-y divide-slate-100 text-xs sm:text-sm">
+          <!-- Populated dynamically -->
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MOBILE BOTTOM TAB BAR ==================== -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 px-2 py-1.5 shadow-[0_-4px_12px_rgba(0,0,0,0.04)]">
+    <div class="grid grid-cols-4 gap-1">
+      <button data-tab="briefing" class="mobile-tab flex flex-col items-center justify-center py-1 rounded-xl text-navy-900 font-bold">
+        <span class="text-base leading-none mb-1">⭐</span>
+        <span class="text-[10px]">관심동네</span>
+      </button>
+      <button data-tab="chart" class="mobile-tab flex flex-col items-center justify-center py-1 rounded-xl text-slate-400 font-medium">
+        <span class="text-base leading-none mb-1">📈</span>
+        <span class="text-[10px]">시세차트</span>
+      </button>
+      <button data-tab="listings" class="mobile-tab flex flex-col items-center justify-center py-1 rounded-xl text-slate-400 font-medium">
+        <span class="text-base leading-none mb-1">🏠</span>
+        <span class="text-[10px]">매물괴리</span>
+      </button>
+      <button data-tab="guide" class="mobile-tab flex flex-col items-center justify-center py-1 rounded-xl text-slate-400 font-medium">
+        <span class="text-base leading-none mb-1">📑</span>
+        <span class="text-[10px]">세금·재건축</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== MODAL 1: 관심동네 관리 ==================== -->
+  <div id="favModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-navy-950/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden border border-slate-200">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-extrabold text-navy-900">⭐ 관심동네 관리 (강남구)</h3>
+          <p class="text-xs text-slate-500 mt-0.5">선택한 동네만 상단 브리핑과 맞춤 필터에 표시됩니다.</p>
+        </div>
+        <button id="closeFavModalBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100">✕</button>
+      </div>
+      <div id="favModalList" class="p-5 grid grid-cols-2 gap-2.5 max-h-[60vh] overflow-y-auto">
+        <!-- Populated dynamically -->
+      </div>
+      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex justify-end">
+        <button id="doneFavModalBtn" type="button" class="px-5 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs sm:text-sm font-bold transition">저장 완료</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: 네이버 매물 직접 추가 ==================== -->
+  <div id="addListingModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-navy-950/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden border border-slate-200">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-extrabold text-navy-900">+ 네이버 매물 직접 추가</h3>
+          <p class="text-xs text-slate-500 mt-0.5">해당 동네 3개월 실거래 평균가와 괴리율을 자동 계산합니다.</p>
+        </div>
+        <button id="closeAddModalBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100">✕</button>
+      </div>
+      <form id="addListingForm" class="p-5 space-y-3.5">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">동네 *</label>
+            <select id="inputDong" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white focus:outline-none focus:border-navy-900"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">전용/평형 *</label>
+            <input id="inputArea" type="text" required value="84㎡ (34평)" placeholder="예: 84㎡ (34평)" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:border-navy-900" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">단지명 *</label>
+          <input id="inputComplex" type="text" required placeholder="예: 압구정 현대7차, 래미안대치팰리스" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:border-navy-900" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">네이버 매물 호가 (억) *</label>
+            <input id="inputAskPrice" type="number" step="0.1" min="1" required placeholder="14.5" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:border-navy-900" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">특징 메모</label>
+            <input id="inputMemo" type="text" placeholder="예: 올수리, 융자없음" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:border-navy-900" />
+          </div>
+        </div>
+        <div class="pt-2 flex justify-end gap-2">
+          <button id="cancelAddModalBtn" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100">취소</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs sm:text-sm font-bold">매물 추가</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed bottom-20 md:bottom-6 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    // 1. ALL 10 GANGNAM NEIGHBORHOODS & BASELINE DATA (DEC 2026)
+    const ALL_DONGS = ['압구정동', '대치동', '역삼동', '삼성동', '청담동', '개포동', '도곡동', '일원동', '신사동', '논현동'];
+    const DEFAULT_FAVS = ['압구정동', '대치동', '역삼동'];
+
+    const BASELINE_DONG_DATA = {
+      '압구정동': {
+        avgJeonse: 13.5, change3m: 1.9, ratio: 26.5, newTxCount: 14,
+        note: '전세가율 26.5%로 강남구 최저 수준입니다. 재건축 구역별 이주 시점(2구역 2029년~, 1·6구역 2031년+)을 고려해 거주 기간을 맞추는 전략이 핵심입니다.',
+        trend5y: { labels: ['2022', '2023', '2024', '2025', '2026.12'], sale: [42.0, 41.5, 45.8, 49.0, 50.9], jeonse: [12.0, 11.2, 12.1, 13.0, 13.5], ask: [12.4, 11.5, 12.5, 13.4, 13.9], ratio: [28.6, 27.0, 26.4, 26.5, 26.5] },
+        trend3m: { labels: ['2026.10', '2026.11', '2026.12'], sale: [50.1, 50.5, 50.9], jeonse: [13.25, 13.4, 13.5], ask: [13.6, 13.8, 13.9], ratio: [26.4, 26.5, 26.5] }
+      },
+      '대치동': {
+        avgJeonse: 16.4, change3m: 4.5, ratio: 40.8, newTxCount: 28,
+        note: '겨울방학 학군 수요와 은마 이주 대기 수요가 겹쳐 최근 3개월 4.5% 급등했습니다. 순수 전세 매물이 귀해 실거래 근접 매물은 빠른 결정이 필요합니다.',
+        trend5y: { labels: ['2022', '2023', '2024', '2025', '2026.12'], sale: [34.2, 32.5, 35.8, 38.5, 40.2], jeonse: [14.2, 12.8, 14.1, 15.3, 16.4], ask: [14.8, 13.1, 14.6, 15.9, 17.1], ratio: [41.5, 39.4, 39.4, 39.7, 40.8] },
+        trend3m: { labels: ['2026.10', '2026.11', '2026.12'], sale: [39.4, 39.8, 40.2], jeonse: [15.7, 16.1, 16.4], ask: [16.3, 16.7, 17.1], ratio: [39.8, 40.5, 40.8] }
+      },
+      '역삼동': {
+        avgJeonse: 13.2, change3m: 2.3, ratio: 43.4, newTxCount: 22,
+        note: '테헤란로 직주근접 수요가 탄탄해 완만한 상승세(+2.3%)를 보입니다. 호가 괴리율이 비교적 낮아 네고 여지가 있는 매물이 자주 포착됩니다.',
+        trend5y: { labels: ['2022', '2023', '2024', '2025', '2026.12'], sale: [27.5, 26.2, 28.1, 29.6, 30.4], jeonse: [11.8, 10.9, 11.7, 12.6, 13.2], ask: [12.1, 11.2, 12.0, 13.0, 13.6], ratio: [42.9, 41.6, 41.6, 42.6, 43.4] },
+        trend3m: { labels: ['2026.10', '2026.11', '2026.12'], sale: [30.0, 30.2, 30.4], jeonse: [12.9, 13.1, 13.2], ask: [13.3, 13.5, 13.6], ratio: [43.0, 43.4, 43.4] }
+      },
+      '삼성동': {
+        avgJeonse: 14.6, change3m: 3.1, ratio: 39.8, newTxCount: 16,
+        note: '코엑스·영동대로 개발 기대감으로 준신축 선호가 높으며, 보유세 영향으로 반전세 전환 비중이 늘고 있습니다.',
+        trend5y: { labels: ['2022', '2023', '2024', '2025', '2026.12'], sale: [32.0, 30.5, 33.0, 35.4, 36.7], jeonse: [12.8, 11.6, 12.7, 13.9, 14.6], ask: [13.3, 12.0, 13.1, 14.4, 15.2], ratio: [40.0, 38.0, 38.5, 39.3, 39.8] },
+        trend3m: { labels: ['2026.10', '2026.11', '2026.12'], sale: [36.1, 36.4, 36.7], jeonse: [14.2, 14.4, 14.6], ask: [14.7, 15.0, 15.2], ratio: [39.3, 39.6, 39.8] }
+      },
+      '청담동': {
+        avgJeonse: 15.8, change3m: 2.6, ratio: 37.6, newTxCount: 11,
+        note: '한강변 고급 단지 위주로 전세 매물 자체가 매우 희소하며, 반전세 매물이 다수를 차지합니다.',
+        trend5y: { labels: ['2022', '2023', '2024', '2025', '2026.12'], sale: [36.5, 35.0, 38.2, 40.6, 42.0], jeonse: [13.8, 12.6, 13.9, 15.1, 15.8], ask: [14.4, 13.1, 14.5, 15.7, 16.5], ratio: [37.8, 36.0, 36.4, 37.2, 37.6] },
+        trend3m: { labels: ['2026.10', '2026.11', '2026.12'], sale: [41.4, 41.7, 42.0], jeonse: [15.4, 15.6, 15.8], ask: [16.1, 16.3, 16.5], ratio: [37.2, 37.4, 37.6] }
+      },
+      '개포동': {
+        avgJeonse: 13.8, change3m: 3.8, ratio: 41.5, newTxCount: 31,
+        note: '신축 대단지 입주장 효과가 해소되며 최근 3개월 3.8% 반등했습니다. 2027년 초 인근 재건축 이주 전 계약이 유리합니다.',
+        trend5y: { labels: ['2022', '2023', '2024', '2025', '2026.12'], sale: [29.8, 28.0, 30.5, 32.1, 33.3], jeonse: [12.1, 10.6, 11.8, 13.0, 13.8], ask: [12.5, 10.9, 12.2, 13.5, 14.3], ratio: [40.6, 37.9, 38.7, 40.5, 41.5] },
+        trend3m: { labels: ['2026.10', '2026.11', '2026.12'], sale: [32.7, 33.0, 33.3], jeonse: [13.3, 13.6, 13.8], ask: [13.8, 14.1, 14.3], ratio: [40.7, 41.2, 41.5] }
+      },
+      '도곡동': {
+        avgJeonse: 15.1, change3m: 2.9, ratio: 42.1, newTxCount: 19,
+        note: '대치 학원가 인접 단지를 중심으로 안정적인 강세(+2.9%)가 이어지고 있습니다.',
+        trend5y: { labels: ['2022', '2023', '2024', '2025', '2026.12'], sale: [31.5, 30.2, 32.6, 34.7, 35.9], jeonse: [13.4, 12.2, 13.3, 14.4, 15.1], ask: [13.8, 12.5, 13.7, 14.9, 15.6], ratio: [42.5, 40.4, 40.8, 41.5, 42.1] },
+        trend3m: { labels: ['2026.10', '2026.11', '2026.12'], sale: [35.3, 35.6, 35.9], jeonse: [14.7, 14.9, 15.1], ask: [15.2, 15.4, 15.6], ratio: [41.6, 41.9, 42.1] }
+      },
+      '일원동': {
+        avgJeonse: 12.4, change3m: 3.3, ratio: 44.3, newTxCount: 15,
+        note: '강남 내 가성비 신축 전세 수요가 몰리며 빠르게 소진되고 있습니다.',
+        trend5y: { labels: ['2022', '2023', '2024', '2025', '2026.12'], sale: [25.2, 24.0, 25.8, 27.1, 28.0], jeonse: [11.0, 10.1, 11.0, 11.8, 12.4], ask: [11.3, 10.4, 11.3, 12.2, 12.8], ratio: [43.7, 42.1, 42.6, 43.5, 44.3] },
+        trend3m: { labels: ['2026.10', '2026.11', '2026.12'], sale: [27.5, 27.8, 28.0], jeonse: [12.0, 12.2, 12.4], ask: [12.4, 12.6, 12.8], ratio: [43.6, 43.9, 44.3] }
+      },
+      '신사동': {
+        avgJeonse: 12.8, change3m: 1.6, ratio: 36.2, newTxCount: 9,
+        note: '가로수길·압구정 인접 입지로 소규모 단지 및 고급 빌라 전세 수요가 꾸준하며 변동폭은 완만합니다.',
+        trend5y: { labels: ['2022', '2023', '2024', '2025', '2026.12'], sale: [31.0, 29.8, 32.0, 34.2, 35.4], jeonse: [11.5, 10.8, 11.6, 12.4, 12.8], ask: [11.9, 11.1, 12.0, 12.8, 13.2], ratio: [37.1, 36.2, 36.3, 36.3, 36.2] },
+        trend3m: { labels: ['2026.10', '2026.11', '2026.12'], sale: [34.8, 35.1, 35.4], jeonse: [12.6, 12.7, 12.8], ask: [13.0, 13.1, 13.2], ratio: [36.2, 36.2, 36.2] }
+      },
+      '논현동': {
+        avgJeonse: 12.2, change3m: 2.1, ratio: 42.8, newTxCount: 17,
+        note: '강남 중심 업무지구 접근성이 뛰어나 20~30평대 신축·준신축 전세가 꾸준히 거래됩니다.',
+        trend5y: { labels: ['2022', '2023', '2024', '2025', '2026.12'], sale: [25.5, 24.4, 26.2, 27.6, 28.5], jeonse: [10.9, 10.2, 11.0, 11.8, 12.2], ask: [11.3, 10.5, 11.4, 12.2, 12.6], ratio: [42.7, 41.8, 42.0, 42.8, 42.8] },
+        trend3m: { labels: ['2026.10', '2026.11', '2026.12'], sale: [28.0, 28.3, 28.5], jeonse: [11.95, 12.1, 12.2], ask: [12.3, 12.5, 12.6], ratio: [42.7, 42.8, 42.8] }
+      }
+    };
+
+    const BASELINE_TX = [
+      { date: '2026-12-05', dong: '압구정동', apt: '현대7차', area: 144.2, floor: '8', deposit: 162000, monthly: 0, type: '전세' },
+      { date: '2026-12-04', dong: '대치동', apt: '래미안대치팰리스', area: 84.9, floor: '14', deposit: 168000, monthly: 0, type: '전세' },
+      { date: '2026-12-04', dong: '역삼동', apt: '역삼래미안', area: 80.5, floor: '11', deposit: 131000, monthly: 0, type: '전세' },
+      { date: '2026-12-03', dong: '개포동', apt: '개포래미안포레스트', area: 84.8, floor: '9', deposit: 138000, monthly: 0, type: '전세' },
+      { date: '2026-12-02', dong: '압구정동', apt: '미성2차', area: 74.4, floor: '6', deposit: 112000, monthly: 0, type: '전세' },
+      { date: '2026-12-01', dong: '도곡동', apt: '도곡렉슬', area: 84.9, floor: '17', deposit: 151000, monthly: 0, type: '전세' },
+      { date: '2026-11-30', dong: '삼성동', apt: '삼성힐스테이트2단지', area: 84.2, floor: '12', deposit: 145000, monthly: 0, type: '전세' }
+    ];
+
+    const BASELINE_LISTINGS = [
+      { id: 101, dong: '압구정동', complex: '압구정 현대7차', area: '144㎡ (48평)', askPrice: 16.2, recentActual: 16.4, memo: '융자없음 · 올수리' },
+      { id: 102, dong: '압구정동', complex: '신현대 11차 (2구역)', area: '108㎡ (35평)', askPrice: 13.8, recentActual: 13.5, memo: '한강인접 · 보증보험' },
+      { id: 103, dong: '대치동', complex: '래미안대치팰리스', area: '84㎡ (34평)', askPrice: 17.5, recentActual: 16.5, memo: '학군인접 · 중층' },
+      { id: 104, dong: '대치동', complex: '대치아이파크', area: '84㎡ (33평)', askPrice: 14.8, recentActual: 14.9, memo: '급매 · 올수리' },
+      { id: 105, dong: '역삼동', complex: '역삼래미안', area: '80㎡ (32평)', askPrice: 13.0, recentActual: 13.1, memo: '직주근접 · 융자없음' },
+      { id: 106, dong: '개포동', complex: '개포래미안포레스트', area: '84㎡ (34평)', askPrice: 13.6, recentActual: 13.8, memo: '신축급 · 보증보험' },
+      { id: 107, dong: '삼성동', complex: '삼성힐스테이트2단지', area: '84㎡ (33평)', askPrice: 14.4, recentActual: 14.5, memo: '초품아 · 융자없음' }
+    ];
+
+    const BASELINE_NEWS = [
+      { title: '[정책] 2026년 12월 세제개편안 통과… 1주택 실거주 중심 장특공제 개편 확정', link: 'https://news.google.com/search?q=부동산+세제개편안+장특공제', pubDate: '2026-12-07' },
+      { title: '[강남] 강남구 아파트 전세가율 39.2% 돌파… 1년 5개월 만에 최고치', link: 'https://news.google.com/search?q=강남구+아파트+전세가율', pubDate: '2026-12-06' },
+      { title: '[재건축] 압구정 2구역 통합심의 통과… 2029년 이주 목표 속도전', link: 'https://news.google.com/search?q=압구정+재건축+2구역', pubDate: '2026-12-05' },
+      { title: '[전세] 비거주 보유세 부담에 강남 고가 아파트 반전세 전환 가속화', link: 'https://news.google.com/search?q=강남+반전세+보유세', pubDate: '2026-12-04' }
+    ];
+
+    // 2. APPLICATION STATE
+    let state = {
+      activeTab: 'briefing',       // 'briefing' | 'chart' | 'listings' | 'guide'
+      scopeMode: 'fav',            // 'fav' | 'all'
+      favorites: [],
+      selectedChartDong: '압구정동',
+      chartPeriod: '5y',           // '5y' | '3m'
+      listings: [],
+      transactions: [...BASELINE_TX],
+      news: [...BASELINE_NEWS],
+      isGithubSynced: false,
+      updatedAt: ''
+    };
+
+    let chartInstance = null;
+
+    // 3. STORAGE HELPERS
+    function loadLocalState() {
+      try {
+        const savedFavs = JSON.parse(localStorage.getItem('gjr_v2_favs'));
+        state.favorites = Array.isArray(savedFavs) && savedFavs.length > 0 ? savedFavs : [...DEFAULT_FAVS];
+      } catch { state.favorites = [...DEFAULT_FAVS]; }
+
+      try {
+        const savedListings = JSON.parse(localStorage.getItem('gjr_v2_listings'));
+        state.listings = Array.isArray(savedListings) ? savedListings : [...BASELINE_LISTINGS];
+      } catch { state.listings = [...BASELINE_LISTINGS]; }
+
+      if (!state.favorites.includes(state.selectedChartDong)) {
+        state.selectedChartDong = state.favorites[0] || '압구정동';
+      }
+    }
+
+    function saveFavorites() {
+      try { localStorage.setItem('gjr_v2_favs', JSON.stringify(state.favorites)); } catch {}
+    }
+
+    function saveListings() {
+      try { localStorage.setItem('gjr_v2_listings', JSON.stringify(state.listings)); } catch {}
+    }
+
+    function getNaverSearchUrl(dong, complex = '') {
+      const q = complex ? `강남구 ${dong} ${complex} 전세` : `강남구 ${dong} 전세`;
+      return `https://new.land.naver.com/search?sk=${encodeURIComponent(q)}`;
+    }
+
+    function showToast(msg) {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      el.className = 'toast-enter pointer-events-auto px-4 py-2.5 rounded-xl bg-navy-900 text-white text-xs font-semibold shadow-lg border border-emerald-500/30 flex items-center gap-2';
+      el.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span><span>${msg}</span>`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s';
+        setTimeout(() => el.remove(), 250);
+      }, 2400);
+    }
+
+    // 4. GITHUB ACTIONS AUTO-DATA FETCH (./data/gangnam_data.json)
+    async function fetchGithubData(manual = false) {
+      const icon = document.getElementById('refreshIcon');
+      const dot = document.getElementById('syncStatusDot');
+      const text = document.getElementById('syncStatusText');
+
+      if (manual) icon.classList.add('animate-spin');
+
+      try {
+        const res = await fetch(`./data/gangnam_data.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error('Not found');
+        const json = await res.json();
+
+        state.isGithubSynced = true;
+        state.updatedAt = json.updated_at || '방금 업데이트됨';
+        if (Array.isArray(json.transactions) && json.transactions.length > 0) {
+          state.transactions = json.transactions;
+        }
+        if (Array.isArray(json.news) && json.news.length > 0) {
+          state.news = json.news;
+        }
+
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse-dot shrink-0';
+        text.textContent = `자동 업데이트 연동됨 (${state.updatedAt})`;
+        document.getElementById('newsSourceBadge').textContent = 'GitHub 자동 수집';
+        if (manual) showToast('최신 누적 데이터(gangnam_data.json)를 불러왔습니다.');
+      } catch (e) {
+        state.isGithubSynced = false;
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0';
+        text.textContent = '기본 데이터 모드 (GitHub 연동 대기)';
+        document.getElementById('newsSourceBadge').textContent = '기본 큐레이션';
+        if (manual) showToast('로컬/미연동 상태입니다. 기본 데이터(2026.12)로 표시합니다.');
+      } finally {
+        if (manual) setTimeout(() => icon.classList.remove('animate-spin'), 400);
+        renderAll();
+      }
+    }
+
+    // 5. RENDERING FUNCTIONS
+    function getVisibleDongs() {
+      return state.scopeMode === 'fav' ? state.favorites : ALL_DONGS;
+    }
+
+    function renderWatchlistCards() {
+      const grid = document.getElementById('watchlistCardsGrid');
+      const dongsToShow = getVisibleDongs();
+      document.getElementById('favCountPill').textContent = state.favorites.length;
+
+      if (dongsToShow.length === 0) {
+        grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">관심동네를 1개 이상 등록해 주세요.</div>`;
+        return;
+      }
+
+      grid.innerHTML = dongsToShow.map(dong => {
+        const d = BASELINE_DONG_DATA[dong];
+        const isFav = state.favorites.includes(dong);
+        const liveTxCount = state.transactions.filter(tx => tx.dong === dong).length;
+        const displayTxCount = state.isGithubSynced ? liveTxCount : d.newTxCount;
+        const isUp = d.change3m >= 0;
+
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition p-4 sm:p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <h3 class="text-base font-extrabold text-navy-900">${dong}</h3>
+                  <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${isUp ? 'bg-rose-50 text-rose-600' : 'bg-sky-50 text-sky-600'}">
+                    3개월 ${isUp ? '+' : ''}${d.change3m}%
+                  </span>
+                </div>
+                <button type="button" data-toggle-fav="${dong}" class="p-1.5 rounded-lg hover:bg-slate-100 transition" title="관심동네 토글">
+                  <svg class="w-4 h-4 ${isFav ? 'text-amber-400 fill-amber-400' : 'text-slate-300'}" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+                  </svg>
+                </button>
+              </div>
+
+              <div class="mt-3 grid grid-cols-3 gap-2 bg-slate-50 rounded-xl p-3 text-center">
+                <div>
+                  <div class="text-[10px] font-semibold text-slate-400">84㎡ 평균전세</div>
+                  <div class="text-sm sm:text-base font-extrabold text-navy-900 mt-0.5">${d.avgJeonse.toFixed(1)}억</div>
+                </div>
+                <div class="border-x border-slate-200/70">
+                  <div class="text-[10px] font-semibold text-slate-400">전세가율</div>
+                  <div class="text-sm sm:text-base font-extrabold text-emerald-600 mt-0.5">${d.ratio.toFixed(1)}%</div>
+                </div>
+                <div>
+                  <div class="text-[10px] font-semibold text-slate-400">최근 실거래</div>
+                  <div class="text-sm sm:text-base font-extrabold text-slate-700 mt-0.5">${displayTxCount}건</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-3.5 flex items-center gap-2">
+              <a href="${getNaverSearchUrl(dong)}" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1 py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white text-xs font-bold shadow-sm transition">
+                <span>네이버 최신 전세 매물 보기 ↗</span>
+              </a>
+              <button type="button" data-open-chart="${dong}" class="py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy-900 text-xs font-bold transition">
+                차트
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('[data-toggle-fav]').forEach(btn => {
+        btn.addEventListener('click', () => toggleFavorite(btn.dataset.toggleFav));
+      });
+      grid.querySelectorAll('[data-open-chart]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedChartDong = btn.dataset.openChart;
+          switchTab('chart');
+        });
+      });
+    }
+
+    function renderRecentTransactions() {
+      const visibleDongs = getVisibleDongs();
+      const filtered = state.transactions.filter(tx => visibleDongs.includes(tx.dong)).slice(0, 12);
+      document.getElementById('txCountBadge').textContent = `${filtered.length}건`;
+
+      const tbody = document.getElementById('recentTxTableBody');
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" class="py-8 text-center text-slate-400 text-xs">해당 동네의 최근 실거래 내역이 없습니다.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(tx => {
+        const depositEok = (tx.deposit / 10000).toFixed(2).replace(/\.00$/, '');
+        const priceStr = tx.monthly > 0 ? `${depositEok}억 / ${tx.monthly}만` : `${depositEok}억 (전세)`;
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="py-3 pl-5 pr-2 text-slate-500 whitespace-nowrap">${tx.date}</td>
+            <td class="py-3 px-2">
+              <div class="font-bold text-navy-900">${tx.apt}</div>
+              <div class="text-[11px] text-slate-500">${tx.dong}</div>
+            </td>
+            <td class="py-3 px-2 text-slate-600 whitespace-nowrap">${Math.round(tx.area)}㎡ · ${tx.floor}층</td>
+            <td class="py-3 pl-2 pr-5 text-right font-extrabold text-navy-900 whitespace-nowrap">${priceStr}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderChartSection() {
+      const visibleDongs = getVisibleDongs();
+      if (!visibleDongs.includes(state.selectedChartDong)) {
+        state.selectedChartDong = visibleDongs[0] || '압구정동';
+      }
+
+      const pills = document.getElementById('chartDongPills');
+      pills.innerHTML = visibleDongs.map(dong => {
+        const active = dong === state.selectedChartDong;
+        return `
+          <button type="button" data-chart-dong="${dong}" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold transition ${
+            active ? 'bg-navy-900 text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+          }">${dong}</button>
+        `;
+      }).join('');
+
+      pills.querySelectorAll('[data-chart-dong]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedChartDong = btn.dataset.chartDong;
+          renderChartSection();
+        });
+      });
+
+      const d = BASELINE_DONG_DATA[state.selectedChartDong];
+      const series = state.chartPeriod === '5y' ? d.trend5y : d.trend3m;
+
+      document.getElementById('chartSelectedDongTitle').textContent = state.selectedChartDong;
+      document.getElementById('chartMomentumNote').textContent = d.note;
+      document.getElementById('chartNaverLink').href = getNaverSearchUrl(state.selectedChartDong);
+
+      const ctx = document.getElementById('trendChartCanvas').getContext('2d');
+      if (chartInstance) chartInstance.destroy();
+
+      chartInstance = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: series.labels,
+          datasets: [
+            { label: '매매 실거래(억)', data: series.sale, borderColor: '#94A3B8', borderWidth: 2, tension: 0.35, pointRadius: 3, yAxisID: 'y' },
+            { label: '전세 실거래(억)', data: series.jeonse, borderColor: '#0F172A', backgroundColor: 'rgba(15,23,42,0.08)', fill: true, borderWidth: 3, tension: 0.35, pointRadius: 4, yAxisID: 'y' },
+            { label: '네이버 호가(억)', data: series.ask, borderColor: '#F43F5E', borderWidth: 2, borderDash: [5, 5], tension: 0.35, pointRadius: 3, yAxisID: 'y' },
+            { label: '전세가율(%)', data: series.ratio, borderColor: '#10B981', borderWidth: 2, tension: 0.35, pointRadius: 3, yAxisID: 'y1' }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { position: 'top', align: 'end', labels: { usePointStyle: true, boxWidth: 7, font: { family: 'Pretendard', size: 11, weight: '600' } } }
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { font: { family: 'Pretendard', size: 11 } } },
+            y: { position: 'left', grid: { color: '#F1F5F9' }, ticks: { callback: v => v + '억', font: { size: 11 } } },
+            y1: { position: 'right', min: 20, max: 55, grid: { drawOnChartArea: false }, ticks: { color: '#10B981', callback: v => v + '%', font: { size: 11 } } }
+          }
+        }
+      });
+    }
+
+    function renderListingsSection() {
+      const visibleDongs = getVisibleDongs();
+      const filtered = state.listings.filter(l => visibleDongs.includes(l.dong));
+      const grid = document.getElementById('listingsGrid');
+      const emptyMsg = document.getElementById('emptyListingsMsg');
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyMsg.classList.remove('hidden');
+        return;
+      }
+      emptyMsg.classList.add('hidden');
+
+      grid.innerHTML = filtered.map(item => {
+        const diff = +(item.askPrice - item.recentActual).toFixed(2);
+        const pct = +((diff / item.recentActual) * 100).toFixed(1);
+        let badge = '시세적정';
+        let badgeCls = 'bg-amber-50 text-amber-700 border-amber-200';
+        if (pct <= 1.0) { badge = '급매/저평가'; badgeCls = 'bg-emerald-50 text-emerald-700 border-emerald-200'; }
+        else if (pct > 5.0) { badge = '호가높음'; badgeCls = 'bg-rose-50 text-rose-700 border-rose-200'; }
+
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 sm:p-5 flex flex-col justify-between gap-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[11px] font-bold">${item.dong}</span>
+                  <span class="text-xs text-slate-400 font-medium">${item.area}</span>
+                </div>
+                <h3 class="text-base font-extrabold text-navy-900 mt-1">${item.complex}</h3>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold border ${badgeCls} shrink-0">${badge}</span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 bg-slate-50 rounded-xl p-3 text-center">
+              <div>
+                <div class="text-[10px] text-slate-400 font-semibold">네이버 호가</div>
+                <div class="text-sm font-extrabold text-navy-900 mt-0.5">${item.askPrice.toFixed(1)}억</div>
+              </div>
+              <div class="border-x border-slate-200/70">
+                <div class="text-[10px] text-slate-400 font-semibold">3개월 실거래</div>
+                <div class="text-sm font-bold text-slate-600 mt-0.5">${item.recentActual.toFixed(1)}억</div>
+              </div>
+              <div>
+                <div class="text-[10px] text-slate-400 font-semibold">괴리율</div>
+                <div class="text-sm font-extrabold mt-0.5 ${pct <= 1.0 ? 'text-emerald-600' : pct > 5.0 ? 'text-rose-600' : 'text-amber-600'}">
+                  ${pct > 0 ? '+' : ''}${pct}%
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 pt-1">
+              <span class="text-xs text-slate-500 truncate">${item.memo || '특징 없음'}</span>
+              <a href="${getNaverSearchUrl(item.dong, item.complex)}" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold transition">
+                단지 매물 보기 ↗
+              </a>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderNews() {
+      const list = document.getElementById('newsList');
+      list.innerHTML = state.news.slice(0, 8).map(n => `
+        <li class="py-3 flex items-start justify-between gap-3">
+          <a href="${n.link}" target="_blank" rel="noopener noreferrer" class="font-semibold text-navy-900 hover:text-emerald-600 transition leading-snug">
+            ${n.title}
+          </a>
+          <span class="text-[11px] text-slate-400 shrink-0">${(n.pubDate || '').slice(0, 10)}</span>
+        </li>
+      `).join('');
+    }
+
+    function renderFavModal() {
+      const container = document.getElementById('favModalList');
+      container.innerHTML = ALL_DONGS.map(dong => {
+        const active = state.favorites.includes(dong);
+        return `
+          <button type="button" data-modal-fav="${dong}" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm font-bold transition ${
+            active ? 'bg-navy-900 text-white border-navy-900' : 'bg-white text-slate-600 border-slate-200 hover:border-slate-400'
+          }">
+            <span>${dong}</span>
+            <span>${active ? '⭐' : '☆'}</span>
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('[data-modal-fav]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          toggleFavorite(btn.dataset.modalFav);
+          renderFavModal();
+        });
+      });
+    }
+
+    function toggleFavorite(dong) {
+      const idx = state.favorites.indexOf(dong);
+      if (idx >= 0) {
+        if (state.favorites.length === 1) {
+          showToast('최소 1개 이상의 관심동네를 유지해 주세요.');
+          return;
+        }
+        state.favorites.splice(idx, 1);
+        showToast(`${dong}이(가) 관심동네에서 해제되었습니다.`);
+      } else {
+        state.favorites.push(dong);
+        showToast(`${dong}이(가) 관심동네에 등록되었습니다.`);
+      }
+      saveFavorites();
+      renderAll();
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+
+      document.querySelectorAll('.desktop-tab').forEach(b => {
+        const active = b.dataset.tab === tabName;
+        b.className = `desktop-tab px-3.5 py-1.5 rounded-lg text-xs transition ${
+          active ? 'font-bold bg-white text-navy-900' : 'font-semibold text-slate-300 hover:text-white hover:bg-white/10'
+        }`;
+      });
+      document.querySelectorAll('.mobile-tab').forEach(b => {
+        const active = b.dataset.tab === tabName;
+        b.className = `mobile-tab flex flex-col items-center justify-center py-1 rounded-xl ${
+          active ? 'text-navy-900 font-bold bg-slate-100/80' : 'text-slate-400 font-medium'
+        }`;
+      });
+
+      if (tabName === 'chart') renderChartSection();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderAll() {
+      renderWatchlistCards();
+      renderRecentTransactions();
+      if (state.activeTab === 'chart') renderChartSection();
+      renderListingsSection();
+      renderNews();
+    }
+
+    // 6. EVENT LISTENERS & INIT
+    function initEvents() {
+      // Tab navigation
+      document.querySelectorAll('.desktop-tab, .mobile-tab').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // Scope Toggle
+      const scopeFav = document.getElementById('scopeFavBtn');
+      const scopeAll = document.getElementById('scopeAllBtn');
+      scopeFav.addEventListener('click', () => {
+        state.scopeMode = 'fav';
+        scopeFav.className = 'flex-1 md:flex-none px-3 py-1 rounded-lg text-xs font-bold bg-emerald-500 text-navy-950 transition';
+        scopeAll.className = 'flex-1 md:flex-none px-3 py-1 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition';
+        renderAll();
+      });
+      scopeAll.addEventListener('click', () => {
+        state.scopeMode = 'all';
+        scopeAll.className = 'flex-1 md:flex-none px-3 py-1 rounded-lg text-xs font-bold bg-emerald-500 text-navy-950 transition';
+        scopeFav.className = 'flex-1 md:flex-none px-3 py-1 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition';
+        renderAll();
+      });
+
+      // Chart Period Toggle
+      const btn5Y = document.getElementById('btnChart5Y');
+      const btn3M = document.getElementById('btnChart3M');
+      btn5Y.addEventListener('click', () => {
+        state.chartPeriod = '5y';
+        btn5Y.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-navy-900 shadow-sm transition';
+        btn3M.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-500 hover:text-navy-900 transition';
+        renderChartSection();
+      });
+      btn3M.addEventListener('click', () => {
+        state.chartPeriod = '3m';
+        btn3M.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-navy-900 shadow-sm transition';
+        btn5Y.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-500 hover:text-navy-900 transition';
+        renderChartSection();
+      });
+
+      // Refresh Data
+      document.getElementById('refreshDataBtn').addEventListener('click', () => fetchGithubData(true));
+
+      // Favorite Modal
+      const favModal = document.getElementById('favModal');
+      const openFav = () => { renderFavModal(); favModal.classList.remove('hidden'); };
+      const closeFav = () => favModal.classList.add('hidden');
+      document.getElementById('openFavModalBtn').addEventListener('click', openFav);
+      document.getElementById('openFavModalBtn2').addEventListener('click', openFav);
+      document.getElementById('closeFavModalBtn').addEventListener('click', closeFav);
+      document.getElementById('doneFavModalBtn').addEventListener('click', closeFav);
+
+      // Add Listing Modal
+      const addModal = document.getElementById('addListingModal');
+      const dongSelect = document.getElementById('inputDong');
+      dongSelect.innerHTML = ALL_DONGS.map(d => `<option value="${d}">${d}</option>`).join('');
+
+      document.getElementById('openAddListingBtn').addEventListener('click', () => addModal.classList.remove('hidden'));
+      document.getElementById('closeAddModalBtn').addEventListener('click', () => addModal.classList.add('hidden'));
+      document.getElementById('cancelAddModalBtn').addEventListener('click', () => addModal.classList.add('hidden'));
+
+      document.getElementById('addListingForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const dong = dongSelect.value;
+        const complex = document.getElementById('inputComplex').value.trim();
+        const area = document.getElementById('inputArea').value.trim();
+        const askPrice = parseFloat(document.getElementById('inputAskPrice').value);
+        const memo = document.getElementById('inputMemo').value.trim();
+
+        if (!complex || isNaN(askPrice)) return;
+        const recentActual = BASELINE_DONG_DATA[dong].avgJeonse;
+
+        state.listings.unshift({ id: Date.now(), dong, complex, area, askPrice, recentActual, memo });
+        saveListings();
+        addModal.classList.add('hidden');
+        e.target.reset();
+        renderListingsSection();
+        showToast(`'${complex}' 매물이 추가되었습니다.`);
+      });
+    }
+
+    window.onload = function () {
+      loadLocalState();
+      initEvents();
+      renderAll();
+      fetchGithubData(false);
+    };
+  </script>
+</body>
+</html>
