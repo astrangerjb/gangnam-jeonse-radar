@@ -1,0 +1,34 @@
+name: Daily Gangnam Jeonse Update
+
+on:
+  schedule:
+    - cron: '0 23 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-data:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 저장소 불러오기
+        uses: actions/checkout@v4
+
+      - name: Python 설정
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 강남구 실거래가 및 뉴스 수집 실행
+        env:
+          DATA_GO_KR_API_KEY: ${{ secrets.DATA_GO_KR_API_KEY }}
+        run: python scripts/update_data.py
+
+      - name: 누적 데이터 자동 저장(Commit)
+        run: |
+          git config --local user.name "github-actions[bot]"
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/gangnam_data.json
+          git diff --staged --quiet || git commit -m "chore: 강남 전세 데이터 자동 업데이트"
+          git push
