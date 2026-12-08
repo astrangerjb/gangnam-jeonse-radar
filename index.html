@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="theme-color" content="#0F172A" />
-  <title>강남 전세 레이더 v3.4</title>
+  <title>강남 전세 레이더 v3.5</title>
 
   <!-- Pretendard Font CDN -->
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
@@ -20,7 +20,7 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
+            sans: ['Pretendard', 'Apple SD Gothic Neo', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
           },
           colors: {
             navy: {
@@ -31,16 +31,16 @@
           }
         }
       }
-    }
+    };
   </script>
 
   <style>
     body {
-      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Pretendard', 'Apple SD Gothic Neo', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: #F8FAFC;
       color: #0F172A;
       -webkit-font-smoothing: antialiased;
-      padding-bottom: 84px;
+      padding-bottom: 88px;
     }
     @media (min-width: 768px) {
       body { padding-bottom: 36px; }
@@ -48,6 +48,7 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
+    /* Custom Range Slider */
     input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
@@ -62,11 +63,11 @@
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      margin-top: -6px;
+      margin-top: -7px;
       background-color: #0F172A;
-      border: 2px solid #10B981;
-      height: 18px;
-      width: 18px;
+      border: 2.5px solid #10B981;
+      height: 20px;
+      width: 20px;
       border-radius: 999px;
       box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
     }
@@ -89,12 +90,12 @@
 </head>
 <body class="min-h-screen flex flex-col overflow-x-hidden">
 
-  <!-- ==================== HEADER ==================== -->
+  <!-- ==================== STICKY HEADER ==================== -->
   <header class="sticky top-0 z-30 bg-navy-900 text-white shadow-md">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5">
       <div class="flex items-center justify-between gap-2.5">
         <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-emerald-300 shrink-0">
+          <div class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-emerald-300 shrink-0">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-4a2 2 0 012-2h2a2 2 0 012 2v4M9 10h.01M15 10h.01M9 14h.01M15 14h.01" />
             </svg>
@@ -102,7 +103,7 @@
           <div class="min-w-0">
             <div class="flex items-center gap-1.5">
               <h1 class="text-base sm:text-lg font-extrabold tracking-tight truncate">강남 전세 레이더</h1>
-              <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] sm:text-xs font-extrabold shrink-0">v3.4</span>
+              <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] sm:text-xs font-extrabold shrink-0">v3.5</span>
             </div>
             <div class="flex items-center gap-1.5 mt-0.5">
               <span id="syncStatusDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse-dot shrink-0"></span>
@@ -111,30 +112,24 @@
           </div>
         </div>
 
-        <div class="flex items-center gap-1.5 shrink-0">
-          <button id="openDongModalBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition">
-            <span>⭐ 관심동네</span>
-            <span id="interestDongCount" class="px-1.5 py-0.5 rounded bg-emerald-500 text-navy-950 text-[10px] font-extrabold">6</span>
-          </button>
-          <button id="refreshDataBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-navy-950 text-xs font-extrabold shadow-sm transition">
-            <svg id="refreshIcon" class="w-3.5 h-3.5 transition-transform duration-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-            </svg>
-            <span class="hidden sm:inline">새로고침</span>
-          </button>
-        </div>
+        <button id="refreshDataBtn" type="button" class="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-navy-950 text-xs font-extrabold shadow-sm transition shrink-0">
+          <svg id="refreshIcon" class="w-4 h-4 transition-transform duration-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span>새로고침</span>
+        </button>
       </div>
 
-      <!-- Desktop Top Navigation Tabs -->
+      <!-- Desktop Top Navigation Tabs (5 Tabs) -->
       <div class="mt-3 pt-2.5 border-t border-white/10 hidden md:flex items-center justify-between gap-2">
         <nav class="flex items-center gap-1.5">
-          <button data-tab="dongs" class="desktop-tab px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white text-navy-900 shadow-sm transition">⭐ 관심동네</button>
-          <button data-tab="trends" class="desktop-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/10 transition">📈 시세·호가</button>
-          <button data-tab="complexes" class="desktop-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/10 transition">🏢 관심단지</button>
-          <button data-tab="finance" class="desktop-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/10 transition">🧮 대출·보증</button>
-          <button data-tab="redev" class="desktop-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/10 transition">🏛️ 세금·재건축</button>
+          <button data-tab="overview" class="desktop-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-navy-900 shadow-sm transition">⭐ 관심동네</button>
+          <button data-tab="trends" class="desktop-tab px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/10 transition">📈 시세·호가</button>
+          <button data-tab="watchlist" class="desktop-tab px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/10 transition">🏢 관심단지</button>
+          <button data-tab="finance" class="desktop-tab px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/10 transition">🧮 대출·보증</button>
+          <button data-tab="policy" class="desktop-tab px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/10 transition">🏛️ 세금·재건축</button>
         </nav>
-        <span class="text-[11px] font-semibold text-emerald-300">강남 8개 핵심동네 (개포·일원 제외) · 전세(B1) 지도 직링크</span>
+        <span class="text-[11px] font-semibold text-emerald-300">개포·일원 제외 8개 동네 · 모바일 튕김 방지 직링크</span>
       </div>
     </div>
   </header>
@@ -142,87 +137,91 @@
   <!-- ==================== MAIN CONTENT ==================== -->
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-4 sm:py-6 space-y-5">
 
+    <!-- 1-LINE MOBILE LINKING HELPER TIP -->
+    <div class="bg-emerald-50/90 border border-emerald-200/90 rounded-2xl px-4 py-2.5 flex items-center gap-2 text-xs text-emerald-900">
+      <span class="text-sm shrink-0">💡</span>
+      <p class="leading-snug">
+        <strong>네이버 전세 매물</strong> 버튼을 누르면 기존에 보던 동네로 돌아가지 않고, 선택한 동네·단지의 실시간 네이버 부동산 매물 카드가 바로 열립니다. 지도로 훑어보실 때는 <strong>호갱노노</strong>를 함께 활용하세요.
+      </p>
+    </div>
+
     <!-- FLEXIBLE TARGET BUDGET CONTROL BAR -->
     <section class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-4 sm:p-5 space-y-3.5">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
         <div class="flex items-center gap-2 flex-wrap">
-          <span class="px-2 py-0.5 rounded-md bg-navy-900 text-white text-[11px] font-bold">맞춤 목표 예산</span>
+          <span class="px-2.5 py-0.5 rounded-md bg-navy-900 text-white text-[11px] font-bold">맞춤 목표 예산</span>
           <h2 class="text-sm sm:text-base font-extrabold text-navy-900">
-            현재 설정: <span id="budgetDisplayRange" class="text-emerald-600">15.0억 ~ 20.0억</span>
+            현재 설정: <span id="budgetDisplayRange" class="text-emerald-600">13.0억 ~ 20.0억</span>
           </h2>
         </div>
 
-        <label class="inline-flex items-center gap-2.5 cursor-pointer select-none self-start sm:self-auto bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-200/80">
+        <label class="inline-flex items-center gap-2.5 cursor-pointer select-none self-start sm:self-auto bg-slate-50 px-3 py-2 rounded-xl border border-slate-200/80 min-h-[40px]">
           <input id="budgetFilterToggle" type="checkbox" checked class="sr-only peer" />
           <div class="w-9 h-5 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all relative peer-checked:bg-emerald-600"></div>
-          <span class="text-xs font-bold text-navy-900">목표 예산 내 실거래만 보기</span>
+          <span class="text-xs font-bold text-navy-900">목표 예산 내 매물만 보기</span>
         </label>
       </div>
 
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pt-2 border-t border-slate-100">
+        <!-- Direct Min/Max Inputs + Apply -->
         <div class="flex flex-wrap items-center gap-2 text-xs">
-          <div class="flex items-center gap-1 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5">
+          <div class="flex items-center gap-1 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 min-h-[42px]">
             <span class="text-[11px] font-bold text-slate-500">최소(억)</span>
-            <input id="budgetMinInput" type="number" step="0.5" min="0" max="50" value="15.0" class="w-14 text-right font-extrabold text-navy-900 bg-transparent focus:outline-none" />
+            <input id="budgetMinInput" type="number" step="0.5" min="0" max="50" value="13.0" class="w-14 text-right font-extrabold text-navy-900 bg-transparent focus:outline-none" />
           </div>
           <span class="text-slate-400 font-extrabold">~</span>
-          <div class="flex items-center gap-1 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5">
+          <div class="flex items-center gap-1 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 min-h-[42px]">
             <span class="text-[11px] font-bold text-slate-500">최대(억)</span>
             <input id="budgetMaxInput" type="number" step="0.5" min="1" max="100" value="20.0" class="w-14 text-right font-extrabold text-emerald-700 bg-transparent focus:outline-none" />
           </div>
-          <button id="applyBudgetBtn" type="button" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-xs font-extrabold shadow-sm transition">
+          <button id="applyBudgetBtn" type="button" class="min-h-[42px] px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-xs font-extrabold shadow-sm transition">
             예산 적용
           </button>
         </div>
 
+        <!-- Quick Presets -->
         <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-          <button type="button" data-min="10.0" data-max="15.0" class="budget-preset-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">10~15억</button>
-          <button type="button" data-min="15.0" data-max="20.0" class="budget-preset-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-navy-900 text-white shadow-sm transition">15~20억</button>
-          <button type="button" data-min="20.0" data-max="25.0" class="budget-preset-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">20~25억</button>
+          <button type="button" data-min="10.0" data-max="15.0" class="budget-preset-btn shrink-0 min-h-[38px] px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">10~15억</button>
+          <button type="button" data-min="13.0" data-max="20.0" class="budget-preset-btn shrink-0 min-h-[38px] px-3 py-1.5 rounded-xl text-xs font-bold bg-navy-900 text-white shadow-sm transition">13~20억</button>
+          <button type="button" data-min="15.0" data-max="20.0" class="budget-preset-btn shrink-0 min-h-[38px] px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">15~20억</button>
+          <button type="button" data-min="0.0" data-max="50.0" class="budget-preset-btn shrink-0 min-h-[38px] px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">전체</button>
         </div>
       </div>
     </section>
 
     <!-- ===================================================================== -->
-    <!-- TAB 1: ⭐ 관심동네 (Briefing Cards & Recent Jeonse Transactions)       -->
+    <!-- TAB 1: ⭐ 관심동네 (overview)                                          -->
     <!-- ===================================================================== -->
-    <section id="tab-dongs" class="tab-panel space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-        <div>
-          <h2 class="text-lg font-extrabold text-navy-900">⭐ 관심동네 브리핑</h2>
-          <p class="text-xs text-slate-500 mt-0.5">각 동네 좌표·법정동 코드로 아파트 전세(B1) 네이버 지도가 바로 열립니다.</p>
-        </div>
-        <button type="button" id="openDongModalBtn2" class="self-start sm:self-auto inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-navy-900 text-xs font-bold transition">
-          + 동네 편집 (논현·신사 추가 가능)
-        </button>
+    <section id="tab-overview" class="tab-panel space-y-6">
+      <div>
+        <h2 class="text-lg font-extrabold text-navy-900">⭐ 강남 핵심 8개 동네 브리핑</h2>
+        <p class="text-xs text-slate-500 mt-0.5">개포동·일원동 제외 · 84㎡ 평균 전세가와 예산 내 실거래 건수</p>
       </div>
 
-      <!-- Neighborhood Cards Grid -->
-      <div id="dongCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      <!-- 8 Active Neighborhood Cards -->
+      <div id="dongCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
 
-      <!-- Recent Reported Jeonse Transactions Table -->
+      <!-- Recent Jeonse Transactions List -->
       <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
         <div class="p-4 sm:p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <div class="flex items-center gap-2">
-              <h3 class="text-base font-extrabold text-navy-900">최근 신고된 전세 실거래</h3>
-              <span id="dongTabTxBadge" class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-xs font-bold">0건</span>
+              <h3 class="text-base font-extrabold text-navy-900">최근 전세 실거래 내역</h3>
+              <span id="overviewTxCount" class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-xs font-bold">0건</span>
             </div>
-            <p class="text-xs text-slate-500 mt-0.5">행별 '지도 ↗' 버튼으로 해당 동네·단지의 네이버 전세 지도를 바로 확인하세요.</p>
+            <p class="text-xs text-slate-500 mt-0.5">전세(월세 0원) 거래만 필터링 · 단지별 네이버 검색 및 복사 지원</p>
           </div>
 
-          <div class="flex items-center gap-2 w-full sm:w-auto">
-            <div class="relative flex-1 sm:w-48">
-              <input id="txSearchInput" type="text" placeholder="동네·단지명 검색..." class="w-full pl-8 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-navy-900" />
-              <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+            <select id="txDongFilter" class="min-h-[40px] px-3 py-1.5 text-xs font-bold text-slate-700 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-navy-900">
+              <option value="ALL">전체 8개 동네</option>
+            </select>
+            <div class="relative flex-1 sm:w-44">
+              <input id="txSearchInput" type="text" placeholder="아파트명 검색..." class="w-full min-h-[40px] pl-8 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-navy-900" />
+              <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
               </svg>
             </div>
-            <select id="txSortSelect" class="px-2.5 py-1.5 text-xs font-bold text-slate-700 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-navy-900">
-              <option value="date_desc">최신순</option>
-              <option value="price_asc">보증금 낮은순</option>
-              <option value="price_desc">보증금 높은순</option>
-            </select>
           </div>
         </div>
 
@@ -235,17 +234,17 @@
                 <th class="py-3 px-2">면적 · 층</th>
                 <th class="py-3 px-2 text-center">예산 판정</th>
                 <th class="py-3 px-2 text-right">보증금</th>
-                <th class="py-3 pl-2 pr-4 sm:pr-5 text-right">네이버 지도</th>
+                <th class="py-3 pl-2 pr-4 sm:pr-5 text-right">바로가기</th>
               </tr>
             </thead>
-            <tbody id="dongTabTxBody" class="divide-y divide-slate-100"></tbody>
+            <tbody id="overviewTxBody" class="divide-y divide-slate-100"></tbody>
           </table>
         </div>
       </div>
     </section>
 
     <!-- ===================================================================== -->
-    <!-- TAB 2: 📈 시세·호가 (5-Year & 3-Month Chart + Direct Dong Map Bar)     -->
+    <!-- TAB 2: 📈 시세·호가 (trends)                                           -->
     <!-- ===================================================================== -->
     <section id="tab-trends" class="tab-panel hidden space-y-6">
       <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 sm:p-6 space-y-4">
@@ -253,40 +252,40 @@
           <h2 class="text-lg font-extrabold text-navy-900">
             <span id="trendDongTitle">압구정동</span> 5년 전세 추이 &amp; 3개월 변동
           </h2>
-          <p class="text-xs text-slate-500 mt-0.5">전용 84㎡ 기준 2022~2026 시세 추이 및 내 목표 예산 기준선</p>
+          <p class="text-xs text-slate-500 mt-0.5">전용 84㎡ 기준 2022~2026 시세 추이 및 내 목표 예산 구간 표시</p>
         </div>
 
-        <!-- All 8 Non-Gaepo/Irwon Neighborhood Selector Pills -->
+        <!-- 8 Dong Selector Chips -->
         <div id="trendDongPills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-2 border-b border-slate-100"></div>
 
-        <!-- Prominent Dynamic Action Bar -->
-        <div class="p-4 rounded-xl bg-emerald-50/80 border border-emerald-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <!-- Immediate Action Bar for Selected Dong -->
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="space-y-1">
             <div class="flex items-center gap-2 flex-wrap">
-              <span id="trendBudgetStatusBadge" class="px-2 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-bold">예산 내 적정</span>
-              <span id="trendAvgSummary" class="text-xs font-extrabold text-emerald-950"></span>
+              <span id="trendBudgetStatusBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold border bg-emerald-50 text-emerald-700 border-emerald-200">예산 내 적정</span>
+              <span id="trendAvgSummary" class="text-xs font-extrabold text-navy-900"></span>
             </div>
-            <p id="trendGuideDesc" class="text-xs text-emerald-900 leading-relaxed"></p>
+            <p id="trendGuideDesc" class="text-xs text-slate-600 leading-relaxed"></p>
           </div>
 
           <div class="flex flex-wrap items-center gap-2 shrink-0">
-            <a id="trendNaverMapLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-xs font-extrabold shadow-sm transition">
-              <span id="trendNaverMapBtnText">압구정동 네이버 전세 지도 바로가기 ↗</span>
+            <a id="trendNaverLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center min-h-[42px] px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-xs font-extrabold shadow-sm transition">
+              <span id="trendNaverBtnText">네이버 압구정동 전세 매물 ↗</span>
             </a>
-            <a id="trendNaverSearchLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1 px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-emerald-200 text-emerald-800 text-xs font-bold transition">
-              <span id="trendNaverSearchBtnText">압구정동 네이버 전세 검색 ↗</span>
+            <a id="trendHogangLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center min-h-[42px] px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-700 text-xs font-extrabold transition">
+              <span id="trendHogangBtnText">호갱노노 압구정동 지도 ↗</span>
             </a>
           </div>
         </div>
 
-        <!-- 3-Month KPI Cards -->
+        <!-- 3-Month Volatility & Key Metrics -->
         <div class="grid grid-cols-3 gap-2.5">
           <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
             <div class="text-[11px] text-slate-500 font-semibold">84㎡ 평균 전세가</div>
             <div id="trendKpiAvg" class="text-base sm:text-lg font-extrabold text-navy-900 mt-0.5">16.5억</div>
           </div>
           <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
-            <div class="text-[11px] text-slate-500 font-semibold">최근 3개월 변동률</div>
+            <div class="text-[11px] text-slate-500 font-semibold">최근 3개월 변동</div>
             <div id="trendKpi3m" class="text-base sm:text-lg font-extrabold text-rose-600 mt-0.5">+1.9%</div>
           </div>
           <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
@@ -299,102 +298,76 @@
         <div class="relative w-full h-[290px] sm:h-[360px]">
           <canvas id="trendChartCanvas"></canvas>
         </div>
-
-        <!-- Recent Transactions for Selected Dong -->
-        <div class="pt-2 border-t border-slate-100 space-y-2.5">
-          <div class="flex items-center justify-between">
-            <h3 class="text-sm font-extrabold text-navy-900"><span id="trendTxDongName">압구정동</span> 최근 실거래 내역</h3>
-            <span id="trendTxCount" class="text-xs font-bold text-emerald-700">0건</span>
-          </div>
-          <div class="overflow-x-auto rounded-xl border border-slate-200/70">
-            <table class="w-full text-left border-collapse text-xs">
-              <thead>
-                <tr class="bg-slate-50 border-b border-slate-200/70 text-[11px] font-bold text-slate-500">
-                  <th class="py-2.5 pl-3.5 pr-2">계약일</th>
-                  <th class="py-2.5 px-2">단지명</th>
-                  <th class="py-2.5 px-2">면적 · 층</th>
-                  <th class="py-2.5 px-2 text-right">보증금</th>
-                  <th class="py-2.5 pl-2 pr-3.5 text-right">네이버 지도</th>
-                </tr>
-              </thead>
-              <tbody id="trendDongTxBody" class="divide-y divide-slate-100"></tbody>
-            </table>
-          </div>
-        </div>
       </div>
     </section>
 
     <!-- ===================================================================== -->
-    <!-- TAB 3: 🏢 관심단지 (Watchlist Complexes with Exact Complex Map Links)  -->
+    <!-- TAB 3: 🏢 관심단지 (watchlist)                                         -->
     <!-- ===================================================================== -->
-    <section id="tab-complexes" class="tab-panel hidden space-y-5">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+    <section id="tab-watchlist" class="tab-panel hidden space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
-          <h2 class="text-lg font-extrabold text-navy-900">🏢 관심단지 모니터링</h2>
-          <p class="text-xs text-slate-500 mt-0.5">각 단지 좌표(줌 17)로 네이버 전세 지도를 바로 열고, 내 예산 대비 여유/초과를 확인하세요.</p>
+          <h2 class="text-lg font-extrabold text-navy-900">🏢 내 관심단지 모니터링</h2>
+          <p class="text-xs text-slate-500 mt-0.5">원하는 단지를 자유롭게 추가·수정·삭제하고, 네이버 앱 공유 링크도 저장할 수 있습니다.</p>
         </div>
-        <button id="openAddComplexBtn" type="button" class="self-start sm:self-auto inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 active:scale-95 text-white text-xs font-bold shadow-sm transition">
-          <span>+ 관심단지 추가</span>
-        </button>
+        <div class="flex items-center gap-2 self-start sm:self-auto">
+          <button id="resetWatchlistBtn" type="button" class="min-h-[40px] px-3 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-600 text-xs font-bold transition">
+            기본값 복원
+          </button>
+          <button id="openAddComplexBtn" type="button" class="inline-flex items-center justify-center gap-1 min-h-[40px] px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 active:scale-95 text-white text-xs font-extrabold shadow-sm transition">
+            <span>+ 관심 단지 추가</span>
+          </button>
+        </div>
       </div>
 
-      <div id="complexCardsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      <div id="watchlistGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
     </section>
 
     <!-- ===================================================================== -->
-    <!-- TAB 4: 🧮 대출·보증 (Loan Calculator + HUG/HF/SGI + Dong Map Bar)      -->
+    <!-- TAB 4: 🧮 대출·보증 (finance)                                          -->
     <!-- ===================================================================== -->
     <section id="tab-finance" class="tab-panel hidden space-y-6">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- Loan Calculator -->
+        <!-- Interactive Jeonse Loan Interest Calculator -->
         <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6 space-y-5">
           <div class="border-b border-slate-100 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <span class="inline-block px-2 py-0.5 rounded bg-navy-900 text-white text-[11px] font-bold mb-1">전세자금 시뮬레이터</span>
               <h2 class="text-lg font-extrabold text-navy-900">전세자금대출 이자 계산기</h2>
             </div>
-            <button id="syncBudgetToLoanBtn" type="button" class="self-start sm:self-auto px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold transition">
+            <button id="syncBudgetToLoanBtn" type="button" class="self-start sm:self-auto min-h-[36px] px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold transition">
               예산 중간값 불러오기
             </button>
-          </div>
-
-          <!-- Housing Ownership Toggle -->
-          <div class="flex items-center justify-between bg-slate-50 p-2.5 rounded-xl border border-slate-200/80">
-            <span class="text-xs font-bold text-slate-700">주택 보유 여부</span>
-            <div class="inline-flex bg-white p-0.5 rounded-lg border border-slate-200 text-xs">
-              <button type="button" id="houseNoneBtn" class="px-3 py-1 rounded-md font-bold bg-navy-900 text-white transition">무주택</button>
-              <button type="button" id="houseOneBtn" class="px-3 py-1 rounded-md font-semibold text-slate-500 hover:text-navy-900 transition">1주택</button>
-            </div>
           </div>
 
           <div class="space-y-4">
             <div>
               <div class="flex items-center justify-between text-xs font-bold mb-1.5">
-                <label for="loanDepositInput" class="text-slate-700">목표 전세 보증금 (억원)</label>
+                <label for="loanDepositInput" class="text-slate-700">전세 보증금 (억원)</label>
                 <div class="flex items-center gap-1">
-                  <input id="loanDepositInput" type="number" step="0.5" min="3" max="50" value="17.5" class="w-20 px-2.5 py-1 text-right font-extrabold text-navy-900 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-navy-900" />
+                  <input id="loanDepositInput" type="number" step="0.5" min="3" max="50" value="16.5" class="w-20 px-2.5 py-1.5 text-right font-extrabold text-navy-900 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-navy-900" />
                   <span class="text-slate-500">억</span>
                 </div>
               </div>
-              <input id="loanDepositRange" type="range" min="5.0" max="30.0" step="0.5" value="17.5" class="w-full" />
+              <input id="loanDepositRange" type="range" min="5.0" max="30.0" step="0.5" value="16.5" class="w-full" />
             </div>
 
             <div>
               <div class="flex items-center justify-between text-xs font-bold mb-1.5">
                 <label for="loanEquityInput" class="text-slate-700">보유 자기자본 (억원)</label>
                 <div class="flex items-center gap-1">
-                  <input id="loanEquityInput" type="number" step="0.5" min="0" max="40" value="10.5" class="w-20 px-2.5 py-1 text-right font-extrabold text-navy-900 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-navy-900" />
+                  <input id="loanEquityInput" type="number" step="0.5" min="0" max="40" value="10.0" class="w-20 px-2.5 py-1.5 text-right font-extrabold text-navy-900 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-navy-900" />
                   <span class="text-slate-500">억</span>
                 </div>
               </div>
-              <input id="loanEquityRange" type="range" min="0.0" max="25.0" step="0.5" value="10.5" class="w-full" />
+              <input id="loanEquityRange" type="range" min="0.0" max="25.0" step="0.5" value="10.0" class="w-full" />
             </div>
 
             <div>
               <div class="flex items-center justify-between text-xs font-bold mb-1.5">
-                <label for="loanPrincipalInput" class="text-slate-700">대출 필요액 (자동 계산)</label>
+                <label for="loanPrincipalInput" class="text-slate-700">자동 계산 대출금 (직접 수정 가능)</label>
                 <div class="flex items-center gap-1">
-                  <input id="loanPrincipalInput" type="number" step="0.5" min="0" max="30" value="7.0" class="w-20 px-2.5 py-1 text-right font-extrabold text-emerald-700 bg-emerald-50/60 border border-emerald-200 rounded-lg focus:outline-none focus:border-emerald-600" />
+                  <input id="loanPrincipalInput" type="number" step="0.5" min="0" max="30" value="6.5" class="w-20 px-2.5 py-1.5 text-right font-extrabold text-emerald-700 bg-emerald-50/70 border border-emerald-200 rounded-lg focus:outline-none focus:border-emerald-600" />
                   <span class="text-slate-500">억</span>
                 </div>
               </div>
@@ -402,31 +375,31 @@
 
             <div>
               <div class="flex items-center justify-between text-xs font-bold mb-1.5">
-                <label for="loanRateInput" class="text-slate-700">예상 대출금리 (연 %)</label>
+                <label for="loanRateInput" class="text-slate-700">연 대출금리 (%)</label>
                 <div class="flex items-center gap-1">
-                  <input id="loanRateInput" type="number" step="0.1" min="2.5" max="6.5" value="4.0" class="w-20 px-2.5 py-1 text-right font-extrabold text-navy-900 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-navy-900" />
+                  <input id="loanRateInput" type="number" step="0.1" min="2.0" max="7.0" value="4.0" class="w-20 px-2.5 py-1.5 text-right font-extrabold text-navy-900 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-navy-900" />
                   <span class="text-slate-500">%</span>
                 </div>
               </div>
-              <input id="loanRateRange" type="range" min="2.5" max="6.5" step="0.1" value="4.0" class="w-full" />
+              <input id="loanRateRange" type="range" min="2.0" max="7.0" step="0.1" value="4.0" class="w-full" />
             </div>
           </div>
 
           <div class="grid grid-cols-2 gap-2.5">
             <div class="p-3.5 rounded-xl bg-navy-900 text-white">
               <div class="text-[11px] text-slate-300 font-semibold">월 예상 이자</div>
-              <div id="resMonthlyInterest" class="text-base sm:text-lg font-extrabold text-emerald-400 mt-0.5">233만원</div>
+              <div id="resMonthlyInterest" class="text-base sm:text-lg font-extrabold text-emerald-400 mt-0.5">217만원</div>
             </div>
             <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
               <div class="text-[11px] text-slate-500 font-semibold">연간 총 이자</div>
-              <div id="resYearlyInterest" class="text-base sm:text-lg font-extrabold text-navy-900 mt-0.5">2,800만원</div>
+              <div id="resYearlyInterest" class="text-base sm:text-lg font-extrabold text-navy-900 mt-0.5">2,600만원</div>
             </div>
           </div>
 
-          <!-- Interest Sensitivity (-0.5% / 기준 / +0.5%) -->
+          <!-- 3-Scenario Rate Sensitivity Table -->
           <div class="rounded-xl border border-slate-200/80 overflow-hidden">
             <div class="bg-slate-50 px-3.5 py-2 border-b border-slate-200/70 text-[11px] font-bold text-slate-600">
-              금리 민감도 시뮬레이션 (-0.5%p / 기준 / +0.5%p)
+              금리 민감도 비교 (-0.5%p / 현재 / +0.5%p)
             </div>
             <table class="w-full text-left border-collapse text-xs">
               <thead>
@@ -442,60 +415,58 @@
           </div>
         </div>
 
-        <!-- Guarantee Insurance Eligibility Checker -->
+        <!-- HUG / HF / SGI Diagnostic Panel -->
         <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6 space-y-5">
           <div class="border-b border-slate-100 pb-4">
             <span class="inline-block px-2 py-0.5 rounded bg-emerald-600 text-white text-[11px] font-bold mb-1">수도권 7억 초과 기준 진단</span>
-            <h2 class="text-lg font-extrabold text-navy-900">전세보증보험 3대 기관 한도 체크</h2>
-            <p class="text-xs text-slate-500 mt-0.5">보증금 <strong id="insTargetDepositBadge" class="text-navy-900">17.5억</strong> · <strong id="insHouseStatusBadge" class="text-emerald-700">무주택</strong> 기준</p>
+            <h2 class="text-lg font-extrabold text-navy-900">HUG · HF · SGI 전세보증보험 진단</h2>
+            <p class="text-xs text-slate-500 mt-0.5">입력 보증금 <strong id="insTargetDepositBadge" class="text-navy-900">16.5억</strong> 기준 가입 가능 여부</p>
           </div>
 
           <div id="insuranceCardsContainer" class="space-y-3"></div>
 
           <div class="p-4 rounded-xl bg-amber-50/90 border border-amber-200 space-y-1.5 text-xs text-amber-950">
-            <div class="font-extrabold text-amber-900">🛡️ 고가 전세 SGI 서울보증 필수 체크포인트</div>
+            <div class="font-extrabold text-amber-900">🛡️ 강남 고가 전세 SGI 서울보증 필수 체크리스트</div>
             <ul class="space-y-1 list-disc pl-4 leading-relaxed">
-              <li><strong>등기부 근저당 0원 확인:</strong> 선순위 융자가 없는 깨끗한 등기부 또는 잔금일 전액 말소 특약이 필수입니다.</li>
-              <li><strong>KB시세 100% 이내 보증금:</strong> 선순위 채권과 전세보증금 합계가 KB시세를 초과하지 않아야 전액 보증됩니다.</li>
-              <li><strong>1주택자 대출 한도 유의:</strong> 1주택 보유 시 금융기관별 전세대출 한도 제한(최대 2~3억 등)을 사전 확인하세요.</li>
+              <li><strong>등기부 선순위 근저당 0원 확인:</strong> 선순위 융자가 있으면 보증 한도가 차감되므로 잔금일 전액 말소 특약을 계약서에 명시하세요.</li>
+              <li><strong>선순위 채권 + 전세금 ≤ KB시세 100%:</strong> KB시세 일반거래가 이내여야 전액 보증이 승인됩니다.</li>
+              <li><strong>전입신고·확정일자 당일 완료:</strong> 잔금일 즉시 대항력과 우선변제권을 확보하세요.</li>
             </ul>
           </div>
         </div>
       </div>
 
-      <!-- Direct Neighborhood Naver Jeonse Map Shortcuts in Finance Tab -->
+      <!-- Bottom Quick-Jump Pills for All 8 Active Dongs -->
       <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 sm:p-5 space-y-3">
-        <div class="flex items-center justify-between flex-wrap gap-2">
-          <div>
-            <h3 class="text-sm sm:text-base font-extrabold text-navy-900">📍 동네별 네이버 전세 지도 바로가기</h3>
-            <p class="text-xs text-slate-500 mt-0.5">계산한 예산에 맞는 매물을 선택한 관심동네 지도에서 바로 확인하세요.</p>
-          </div>
+        <div>
+          <h3 class="text-sm sm:text-base font-extrabold text-navy-900">📍 동네별 네이버 전세 매물 바로가기</h3>
+          <p class="text-xs text-slate-500 mt-0.5">계산한 예산에 맞는 매물을 선택한 동네에서 바로 확인하세요.</p>
         </div>
-        <div id="financeDongMapPills" class="flex flex-wrap gap-2"></div>
+        <div id="financeDongPills" class="flex flex-wrap gap-2"></div>
       </div>
     </section>
 
     <!-- ===================================================================== -->
-    <!-- TAB 5: 🏛️ 세금·재건축 (Apgujeong Zones 1~6 Map Cards & Tax News)       -->
+    <!-- TAB 5: 🏛️ 세금·재건축 (policy)                                         -->
     <!-- ===================================================================== -->
-    <section id="tab-redev" class="tab-panel hidden space-y-6">
+    <section id="tab-policy" class="tab-panel hidden space-y-6">
       <div class="space-y-3">
         <div>
-          <h2 class="text-lg font-extrabold text-navy-900">🏛️ 압구정 재건축 1~6구역 현황 및 구역별 전세 지도</h2>
-          <p class="text-xs text-slate-500 mt-0.5">각 구역 카드의 버튼으로 해당 구역 아파트 단지 좌표(줌 16) 전세 지도를 바로 열 수 있습니다.</p>
+          <h2 class="text-lg font-extrabold text-navy-900">🏛️ 압구정 재건축 1~6구역 현황 &amp; 거주 안정성</h2>
+          <p class="text-xs text-slate-500 mt-0.5">구역별 추진 단계 및 예상 이주 시기(2029~2032+) · 구역별 네이버/호갱노노 바로가기</p>
         </div>
 
         <div id="apgujeongZonesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
       </div>
 
-      <!-- Latest Tax & Policy News -->
+      <!-- Automated Tax & Real Estate Policy News -->
       <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 space-y-3.5">
-        <div class="flex items-center justify-between">
+        <div class="flex items-center justify-between gap-2">
           <div>
             <h3 class="text-base font-extrabold text-navy-900">부동산 세금 · 강남 전세 정책 뉴스</h3>
             <p class="text-xs text-slate-500 mt-0.5">매일 오전 8시 GitHub Actions로 자동 수집되는 최신 기사</p>
           </div>
-          <span id="newsSourceBadge" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-[11px] font-bold">기본 큐레이션</span>
+          <span id="newsSourceBadge" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-[11px] font-bold shrink-0">샘플 데이터</span>
         </div>
 
         <ul id="newsList" class="divide-y divide-slate-100 text-xs sm:text-sm"></ul>
@@ -504,64 +475,48 @@
 
   </main>
 
-  <!-- ==================== MOBILE BOTTOM TAB BAR ==================== -->
-  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 px-1 py-1.5 shadow-[0_-4px_12px_rgba(0,0,0,0.05)]">
+  <!-- ==================== MOBILE FIXED BOTTOM TAB BAR ==================== -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 px-1 py-1.5 shadow-[0_-4px_12px_rgba(0,0,0,0.06)]">
     <div class="grid grid-cols-5 gap-0.5">
-      <button data-tab="dongs" class="mobile-tab flex flex-col items-center justify-center py-1 rounded-xl text-navy-900 font-bold bg-slate-100/80">
+      <button data-tab="overview" class="mobile-tab flex flex-col items-center justify-center min-h-[48px] py-1 rounded-xl text-navy-900 font-bold bg-slate-100/80">
         <span class="text-sm leading-none mb-1">⭐</span>
         <span class="text-[10px]">관심동네</span>
       </button>
-      <button data-tab="trends" class="mobile-tab flex flex-col items-center justify-center py-1 rounded-xl text-slate-400 font-medium">
+      <button data-tab="trends" class="mobile-tab flex flex-col items-center justify-center min-h-[48px] py-1 rounded-xl text-slate-400 font-medium">
         <span class="text-sm leading-none mb-1">📈</span>
         <span class="text-[10px]">시세·호가</span>
       </button>
-      <button data-tab="complexes" class="mobile-tab flex flex-col items-center justify-center py-1 rounded-xl text-slate-400 font-medium">
+      <button data-tab="watchlist" class="mobile-tab flex flex-col items-center justify-center min-h-[48px] py-1 rounded-xl text-slate-400 font-medium">
         <span class="text-sm leading-none mb-1">🏢</span>
         <span class="text-[10px]">관심단지</span>
       </button>
-      <button data-tab="finance" class="mobile-tab flex flex-col items-center justify-center py-1 rounded-xl text-slate-400 font-medium">
+      <button data-tab="finance" class="mobile-tab flex flex-col items-center justify-center min-h-[48px] py-1 rounded-xl text-slate-400 font-medium">
         <span class="text-sm leading-none mb-1">🧮</span>
         <span class="text-[10px]">대출·보증</span>
       </button>
-      <button data-tab="redev" class="mobile-tab flex flex-col items-center justify-center py-1 rounded-xl text-slate-400 font-medium">
+      <button data-tab="policy" class="mobile-tab flex flex-col items-center justify-center min-h-[48px] py-1 rounded-xl text-slate-400 font-medium">
         <span class="text-sm leading-none mb-1">🏛️</span>
         <span class="text-[10px]">세금·재건축</span>
       </button>
     </div>
   </nav>
 
-  <!-- ==================== MODAL: 관심동네 관리 ==================== -->
-  <div id="dongModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-navy-950/60 backdrop-blur-sm p-4">
+  <!-- ==================== MODAL: 관심단지 추가 / 수정 ==================== -->
+  <div id="complexModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-navy-950/60 backdrop-blur-sm p-4">
     <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden border border-slate-200">
       <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
         <div>
-          <h3 class="text-base font-extrabold text-navy-900">⭐ 관심동네 관리 (8개 동네)</h3>
-          <p class="text-xs text-slate-500 mt-0.5">개포동·일원동 제외 · 선택한 동네는 자동 저장됩니다.</p>
+          <h3 id="complexModalTitle" class="text-base font-extrabold text-navy-900">+ 관심 단지 추가</h3>
+          <p class="text-xs text-slate-500 mt-0.5">저장된 단지는 매일 쌓이는 실거래가와 자동 매칭됩니다.</p>
         </div>
-        <button id="closeDongModalBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100">✕</button>
+        <button id="closeComplexModalBtn" type="button" class="w-8 h-8 rounded-lg text-slate-400 hover:bg-slate-100 flex items-center justify-center">✕</button>
       </div>
-      <div id="dongModalCheckboxes" class="p-5 grid grid-cols-2 gap-2.5"></div>
-      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex justify-end">
-        <button id="saveDongModalBtn" type="button" class="px-5 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold">적용하기</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== MODAL: + 관심단지 추가 ==================== -->
-  <div id="addComplexModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-navy-950/60 backdrop-blur-sm p-4">
-    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden border border-slate-200">
-      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
-        <div>
-          <h3 class="text-base font-extrabold text-navy-900">+ 관심단지 추가</h3>
-          <p class="text-xs text-slate-500 mt-0.5">선택한 동네의 네이버 지도 좌표가 자동으로 연결됩니다.</p>
-        </div>
-        <button id="closeAddComplexBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100">✕</button>
-      </div>
-      <form id="addComplexForm" class="p-5 space-y-3.5">
+      <form id="complexForm" class="p-5 space-y-3.5">
+        <input id="complexEditId" type="hidden" value="" />
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">동네 *</label>
-            <select id="complexDongInput" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white focus:outline-none focus:border-navy-900">
+            <label for="complexDongInput" class="block text-xs font-bold text-slate-700 mb-1">동네 *</label>
+            <select id="complexDongInput" class="w-full min-h-[42px] px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white focus:outline-none focus:border-navy-900">
               <option value="압구정동">압구정동</option>
               <option value="대치동">대치동</option>
               <option value="역삼동">역삼동</option>
@@ -573,27 +528,26 @@
             </select>
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">전용면적 (㎡) *</label>
-            <input id="complexAreaInput" type="number" min="20" max="250" required value="84" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:border-navy-900" />
+            <label for="complexAreaInput" class="block text-xs font-bold text-slate-700 mb-1">희망 면적 (㎡) *</label>
+            <input id="complexAreaInput" type="number" min="20" max="250" required value="84" class="w-full min-h-[42px] px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:border-navy-900" />
           </div>
         </div>
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">아파트 단지명 *</label>
-          <input id="complexNameInput" type="text" required placeholder="예: 대치선경, 압구정 신현대" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:border-navy-900" />
+          <label for="complexNameInput" class="block text-xs font-bold text-slate-700 mb-1">아파트명 *</label>
+          <input id="complexNameInput" type="text" required placeholder="예: 래미안대치팰리스, 압구정 미성2차" class="w-full min-h-[42px] px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:border-navy-900" />
         </div>
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">예상 전세가 (억) *</label>
-            <input id="complexPriceInput" type="number" step="0.1" min="3" max="60" required value="17.0" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:border-navy-900" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">메모</label>
-            <input id="complexMemoInput" type="text" placeholder="예: 학군·역세권" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:border-navy-900" />
-          </div>
+        <div>
+          <label for="complexMemoInput" class="block text-xs font-bold text-slate-700 mb-1">메모</label>
+          <input id="complexMemoInput" type="text" placeholder="예: 대치 학군, 한강 조망, 2+2 안정" class="w-full min-h-[42px] px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:border-navy-900" />
+        </div>
+        <div>
+          <label for="complexCustomUrlInput" class="block text-xs font-bold text-slate-700 mb-1">네이버 부동산 직접 공유 링크 (선택)</label>
+          <input id="complexCustomUrlInput" type="url" placeholder="https://... (네이버 앱에서 복사한 링크 붙여넣기)" class="w-full min-h-[42px] px-3 py-2 text-xs border border-slate-200 rounded-xl focus:outline-none focus:border-navy-900" />
+          <p class="text-[11px] text-slate-400 mt-1">비워두시면 자동으로 해당 단지의 네이버 전세 매물 검색으로 연결됩니다.</p>
         </div>
         <div class="pt-2 flex justify-end gap-2">
-          <button id="cancelAddComplexBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100">취소</button>
-          <button type="submit" class="px-5 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold">등록하기</button>
+          <button id="cancelComplexModalBtn" type="button" class="min-h-[42px] px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100">취소</button>
+          <button id="submitComplexBtn" type="submit" class="min-h-[42px] px-5 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-extrabold">저장하기</button>
         </div>
       </form>
     </div>
@@ -602,165 +556,202 @@
   <!-- Toast Container -->
   <div id="toastContainer" class="fixed bottom-20 md:bottom-6 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <!-- ==================== APPLICATION JAVASCRIPT ==================== -->
   <script>
-    // 1. EXACT GANGNAM-GU NEIGHBORHOOD COORDINATES & CORTAR CODES (개포동·일원동 제외)
-    const DONG_CONFIG = {
+    // =========================================================================
+    // 1. 100% MOBILE-SAFE NAVER & HOGANGNONO URL BUILDERS (NO COOKIE HIJACKING)
+    // =========================================================================
+    const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+
+    /**
+     * Opens Naver's official live real estate listing card for that exact dong
+     * without m.land.naver.com cookie hijacking.
+     */
+    function naverDongUrl(dong) {
+      const q = encodeURIComponent('서울 강남구 ' + dong + ' 아파트 전세 매물');
+      return isMobile
+        ? `https://m.search.naver.com/search.naver?where=m&query=${q}`
+        : `https://search.naver.com/search.naver?query=${q}`;
+    }
+
+    /**
+     * Opens custom user-pasted Naver share URL if provided; otherwise opens
+     * Naver's live listing search for that exact complex.
+     */
+    function naverAptUrl(dong, apt, customUrl) {
+      if (customUrl && typeof customUrl === 'string' && customUrl.trim().startsWith('http')) {
+        return customUrl.trim();
+      }
+      const q = encodeURIComponent('강남구 ' + dong + ' ' + apt + ' 전세');
+      return isMobile
+        ? `https://m.search.naver.com/search.naver?where=m&query=${q}`
+        : `https://search.naver.com/search.naver?query=${q}`;
+    }
+
+    /**
+     * Opens Hogangnono search for map-first browsing on mobile without cookie hijacking.
+     */
+    function hogangnonoUrl(keyword) {
+      return `https://hogangnono.com/search?q=${encodeURIComponent(keyword)}`;
+    }
+
+    // =========================================================================
+    // 2. TARGET NEIGHBORHOODS (개포동, 일원동 EXCLUDED) & METADATA
+    // =========================================================================
+    const ACTIVE_DONGS = ['압구정동', '대치동', '역삼동', '도곡동', '삼성동', '청담동', '논현동', '신사동'];
+
+    const DONG_META = {
       '압구정동': {
-        cortarNo: '1168011000', lat: 37.5285, lng: 127.0285,
         avg84Eok: 16.5, change3m: 1.9, jeonseRatio: 26.8,
-        guide: '압구정 1~6구역 재건축 단지 중심으로 84~144㎡가 15~20억 구간에 형성되어 있습니다.',
+        insight: '압구정 1~6구역 재건축 단지 중심으로 미성2차(74㎡ 13억대)부터 현대7차(144㎡ 18~19억대)까지 13~20억 구간 선택지가 넓습니다.',
         labels5y: ['2022', '2023', '2024', '2025', '2026'],
         prices5y: [14.2, 13.0, 14.6, 15.8, 16.5]
       },
       '대치동': {
-        cortarNo: '1168010600', lat: 37.4995, lng: 127.0615,
         avg84Eok: 17.8, change3m: 2.4, jeonseRatio: 40.5,
-        guide: '래미안대치팰리스·대치아이파크 등 학군 핵심 대단지 84㎡가 16~19억 구간입니다.',
+        insight: '래미안대치팰리스(17~19억), 대치아이파크(15~17억) 등 학군 핵심 대단지 84㎡가 13~20억 예산 내에 안정적으로 들어옵니다.',
         labels5y: ['2022', '2023', '2024', '2025', '2026'],
         prices5y: [15.8, 14.4, 16.1, 17.2, 17.8]
       },
       '역삼동': {
-        cortarNo: '1168010100', lat: 37.4985, lng: 127.0435,
         avg84Eok: 15.4, change3m: 1.6, jeonseRatio: 43.2,
-        guide: '역삼래미안·역삼푸르지오 등 평지 대단지 84㎡를 15억대 중후반에서 선택할 수 있습니다.',
+        insight: '역삼래미안·역삼푸르지오 등 평지 대단지 84㎡가 14~16억대에 형성되어 예산 여유를 두고 진입하기 좋습니다.',
         labels5y: ['2022', '2023', '2024', '2025', '2026'],
         prices5y: [13.8, 12.6, 14.0, 14.9, 15.4]
       },
       '도곡동': {
-        cortarNo: '1168011800', lat: 37.4910, lng: 127.0495,
         avg84Eok: 16.8, change3m: 1.8, jeonseRatio: 41.0,
-        guide: '도곡렉슬 84㎡ 등 대치 학원가 인접 주거 단지가 16~18억대에 집중되어 있습니다.',
+        insight: '도곡렉슬 84㎡(16~18억) 등 대치 학원가 인접 주거 단지가 집중되어 있으며 전세 수요가 꾸준합니다.',
         labels5y: ['2022', '2023', '2024', '2025', '2026'],
         prices5y: [15.0, 13.8, 15.3, 16.2, 16.8]
       },
       '삼성동': {
-        cortarNo: '1168010500', lat: 37.5150, lng: 127.0550,
         avg84Eok: 16.5, change3m: 1.7, jeonseRatio: 39.4,
-        guide: '삼성힐스테이트1·2단지 84㎡ 등 직주근접과 학군을 겸비한 단지가 16~17억대입니다.',
+        insight: '삼성힐스테이트1·2단지 84㎡(16~17억), 삼성래미안2차 등 코엑스·테헤란로 직주근접 수요가 탄탄합니다.',
         labels5y: ['2022', '2023', '2024', '2025', '2026'],
         prices5y: [14.6, 13.4, 14.9, 15.9, 16.5]
       },
       '청담동': {
-        cortarNo: '1168010400', lat: 37.5235, lng: 127.0505,
         avg84Eok: 17.5, change3m: 1.5, jeonseRatio: 36.2,
-        guide: '청담자이 82㎡ 등 한강 인접 고급 주거 단지가 17~19억 구간에 위치합니다.',
+        insight: '청담자이 82㎡(17~19억) 등 한강 인접 고급 주거 단지가 13~20억 상단 구간에 위치합니다.',
         labels5y: ['2022', '2023', '2024', '2025', '2026'],
         prices5y: [15.7, 14.5, 16.0, 16.9, 17.5]
       },
       '논현동': {
-        cortarNo: '1168010800', lat: 37.5130, lng: 127.0320,
         avg84Eok: 13.8, change3m: 1.2, jeonseRatio: 44.0,
-        guide: '논현동부센트레빌 등 84㎡ 기준 13~14억대로 15억 미만에서 여유 있게 진입 가능합니다.',
+        insight: '논현동부센트레빌 등 84㎡가 13~14억대로 13~20억 예산 하단에서 여유 있게 선택 가능합니다.',
         labels5y: ['2022', '2023', '2024', '2025', '2026'],
         prices5y: [12.1, 11.2, 12.4, 13.3, 13.8]
       },
       '신사동': {
-        cortarNo: '1168010700', lat: 37.5225, lng: 127.0225,
         avg84Eok: 14.5, change3m: 1.3, jeonseRatio: 37.8,
-        guide: '압구정·가로수길 생활권의 중소형 및 중형 단지가 13~15억대 구간에 형성되어 있습니다.',
+        insight: '압구정·가로수길 생활권의 중소형 및 중형 아파트가 13~15억대 구간에 형성되어 있습니다.',
         labels5y: ['2022', '2023', '2024', '2025', '2026'],
         prices5y: [12.8, 11.9, 13.1, 14.0, 14.5]
       }
     };
 
-    const ALL_DONG_NAMES = Object.keys(DONG_CONFIG);
-    const DEFAULT_INTEREST_DONGS = ['압구정동', '대치동', '역삼동', '도곡동', '삼성동', '청담동'];
-
-    // 2. PRELOADED 8 REPRESENTATIVE COMPLEXES WITH EXACT COORDINATES
-    const DEFAULT_COMPLEXES = [
-      { id: 1, dong: '압구정동', apt: '현대7차', lat: 37.5303, lng: 127.0282, area: 144, priceEok: 18.2, memo: '압구정 3구역 · 대형 평형' },
-      { id: 2, dong: '압구정동', apt: '한양1차', lat: 37.5276, lng: 127.0372, area: 84, priceEok: 15.5, memo: '압구정 5구역 · 한강 인접' },
-      { id: 3, dong: '대치동', apt: '래미안대치팰리스', lat: 37.4959, lng: 127.0617, area: 84, priceEok: 17.8, memo: '대치 학군 대장 · 커뮤니티 최상' },
-      { id: 4, dong: '대치동', apt: '대치아이파크', lat: 37.4998, lng: 127.0558, area: 84, priceEok: 16.2, memo: '한티역 역세권 · 학군 우수' },
-      { id: 5, dong: '도곡동', apt: '도곡렉슬', lat: 37.4930, lng: 127.0493, area: 84, priceEok: 16.8, memo: '대치 학원가 인접 대단지' },
-      { id: 6, dong: '역삼동', apt: '역삼래미안', lat: 37.4988, lng: 127.0468, area: 84, priceEok: 15.4, memo: '평지 대단지 · 역삼 학군' },
-      { id: 7, dong: '삼성동', apt: '삼성힐스테이트1단지', lat: 37.5143, lng: 127.0485, area: 84, priceEok: 16.5, memo: '선정릉 · 코엑스 직주근접' },
-      { id: 8, dong: '청담동', apt: '청담자이', lat: 37.5227, lng: 127.0575, area: 84, priceEok: 17.5, memo: '한강 조망 · 청담역 초역세권' }
+    // =========================================================================
+    // 3. STARTER WATCHLIST (13~20억 RANGE) & APGUJEONG ZONES 1~6
+    // =========================================================================
+    const DEFAULT_WATCHLIST = [
+      { id: 101, dong: '압구정동', apt: '미성2차', area: 74, memo: '압구정 1구역 · 2+2년 거주 안정', customUrl: '' },
+      { id: 102, dong: '압구정동', apt: '한양1차', area: 84, memo: '압구정 5구역 · 한강 인접', customUrl: '' },
+      { id: 103, dong: '대치동', apt: '래미안대치팰리스', area: 84, memo: '대치 학군 대장 · 커뮤니티 최상', customUrl: '' },
+      { id: 104, dong: '대치동', apt: '대치아이파크', area: 84, memo: '한티역 역세권 · 학군 우수', customUrl: '' },
+      { id: 105, dong: '도곡동', apt: '도곡렉슬', area: 84, memo: '대치 학원가 인접 대단지', customUrl: '' },
+      { id: 106, dong: '역삼동', apt: '역삼래미안', area: 84, memo: '평지 대단지 · 역삼 학군', customUrl: '' },
+      { id: 107, dong: '삼성동', apt: '삼성힐스테이트1단지', area: 84, memo: '선정릉 · 코엑스 직주근접', customUrl: '' },
+      { id: 108, dong: '청담동', apt: '청담자이', area: 82, memo: '한강 조망 · 청담역 초역세권', customUrl: '' }
     ];
 
-    // 3. APGUJEONG ZONES 1~6 WITH EXACT COORDINATES (zoom 16, cortarNo 1168011000)
     const APGUJEONG_ZONES = [
-      { zone: '1구역', complex: '미성 1·2차', lat: 37.5269, lng: 127.0218, moveOut: '2031~2032+', stage: '신속통합기획 확정 · 정비구역 지정 절차', stability: '2+2년 거주 안정', badgeCls: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
-      { zone: '2구역', complex: '신현대 (9·11·12차)', lat: 37.5282, lng: 127.0249, moveOut: '2029년 전후', stage: '통합심의 통과 · 사업시행인가 추진 (최속)', stability: '이주 특약 확인 필수', badgeCls: 'bg-rose-50 text-rose-600 border-rose-200' },
-      { zone: '3구역', complex: '현대 1~7·10·13·14차', lat: 37.5303, lng: 127.0295, moveOut: '2030~2031년', stage: '신통기획 확정 · 통합심의 준비', stability: '2+2년 거주 안정', badgeCls: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
-      { zone: '4구역', complex: '현대8차 · 한양 3·4·6차', lat: 37.5285, lng: 127.0345, moveOut: '2029~2030년', stage: '통합심의 및 사업시행인가 준비', stability: '기본 2년 안전 (특약 체크)', badgeCls: 'bg-amber-50 text-amber-700 border-amber-200' },
-      { zone: '5구역', complex: '한양 1·2차', lat: 37.5276, lng: 127.0372, moveOut: '2030~2031년', stage: '신통기획 확정 · 정비구역 인허가', stability: '2+2년 거주 안정', badgeCls: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
-      { zone: '6구역', complex: '한양 5·7·8차', lat: 37.5284, lng: 127.0410, moveOut: '2031~2032+', stage: '정비계획 수립 초기 단계', stability: '2+2년 거주 안정', badgeCls: 'bg-emerald-50 text-emerald-700 border-emerald-200' }
+      { zone: '1구역', complexes: '미성 1·2차', searchKey: '압구정 미성', stage: '신속통합기획 확정 · 정비구역 지정 절차', moveOut: '2031~2032+', stability: '2+2년 거주 안정', badgeCls: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
+      { zone: '2구역', complexes: '신현대 (9·11·12차)', searchKey: '압구정 신현대', stage: '통합심의 통과 · 사업시행인가 추진 (최속)', moveOut: '2029년 전후', stability: '이주 특약 확인 필수', badgeCls: 'bg-rose-50 text-rose-600 border-rose-200' },
+      { zone: '3구역', complexes: '현대 1~7·10·13·14차', searchKey: '압구정 현대', stage: '신통기획 확정 · 통합심의 준비', moveOut: '2030~2031년', stability: '2+2년 거주 안정', badgeCls: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
+      { zone: '4구역', complexes: '현대8차 · 한양 3·4·6차', searchKey: '압구정 한양4차', stage: '통합심의 및 사업시행인가 준비', moveOut: '2029~2030년', stability: '기본 2년 안전 (특약 체크)', badgeCls: 'bg-amber-50 text-amber-700 border-amber-200' },
+      { zone: '5구역', complexes: '한양 1·2차', searchKey: '압구정 한양1차', stage: '신통기획 확정 · 정비구역 인허가', moveOut: '2030~2031년', stability: '2+2년 거주 안정', badgeCls: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
+      { zone: '6구역', complexes: '한양 5·7·8차', searchKey: '압구정 한양7차', stage: '정비계획 수립 초기 단계', moveOut: '2031~2032+', stability: '2+2년 거주 안정', badgeCls: 'bg-emerald-50 text-emerald-700 border-emerald-200' }
     ];
 
-    // 4. FALLBACK MOCK TRANSACTIONS (Dec 2026, deposit in 만원)
+    // =========================================================================
+    // 4. REALISTIC FALLBACK SAMPLE DATA (Dec 2026, deposit in 만원)
+    // =========================================================================
     const FALLBACK_TRANSACTIONS = [
-      { id: 'm1', date: '2026-12-08', dong: '대치동', apt: '래미안대치팰리스', area: 84.9, deposit: 178000, monthly: 0, floor: '14', type: '전세' },
-      { id: 'm2', date: '2026-12-08', dong: '압구정동', apt: '현대7차', area: 144.2, deposit: 182000, monthly: 0, floor: '9', type: '전세' },
-      { id: 'm3', date: '2026-12-07', dong: '도곡동', apt: '도곡렉슬', area: 84.9, deposit: 168000, monthly: 0, floor: '16', type: '전세' },
-      { id: 'm4', date: '2026-12-07', dong: '청담동', apt: '청담자이', area: 82.3, deposit: 175000, monthly: 0, floor: '21', type: '전세' },
-      { id: 'm5', date: '2026-12-06', dong: '삼성동', apt: '삼성힐스테이트1단지', area: 84.4, deposit: 165000, monthly: 0, floor: '11', type: '전세' },
-      { id: 'm6', date: '2026-12-06', dong: '대치동', apt: '대치아이파크', area: 84.9, deposit: 162000, monthly: 0, floor: '12', type: '전세' },
-      { id: 'm7', date: '2026-12-05', dong: '압구정동', apt: '한양1차', area: 84.5, deposit: 155000, monthly: 0, floor: '6', type: '전세' },
-      { id: 'm8', date: '2026-12-05', dong: '역삼동', apt: '역삼래미안', area: 84.7, deposit: 154000, monthly: 0, floor: '10', type: '전세' },
-      { id: 'm9', date: '2026-12-04', dong: '도곡동', apt: '타워팰리스1차', area: 124.6, deposit: 215000, monthly: 0, floor: '32', type: '전세' },
-      { id: 'm10', date: '2026-12-04', dong: '삼성동', apt: '삼성래미안2차', area: 84.9, deposit: 158000, monthly: 0, floor: '8', type: '전세' },
-      { id: 'm11', date: '2026-12-03', dong: '논현동', apt: '논현동부센트레빌', area: 84.9, deposit: 138000, monthly: 0, floor: '7', type: '전세' },
-      { id: 'm12', date: '2026-12-02', dong: '신사동', apt: '신사현대', area: 72.1, deposit: 142000, monthly: 0, floor: '5', type: '전세' }
+      { id: 'f1', date: '2026-12-08', dong: '대치동', apt: '래미안대치팰리스', area: 84.9, deposit: 182000, monthly: 0, floor: '14', type: '전세' },
+      { id: 'f2', date: '2026-12-08', dong: '압구정동', apt: '미성2차', area: 74.4, deposit: 136000, monthly: 0, floor: '6', type: '전세' },
+      { id: 'f3', date: '2026-12-07', dong: '압구정동', apt: '한양1차', area: 84.5, deposit: 158000, monthly: 0, floor: '8', type: '전세' },
+      { id: 'f4', date: '2026-12-07', dong: '도곡동', apt: '도곡렉슬', area: 84.9, deposit: 168000, monthly: 0, floor: '16', type: '전세' },
+      { id: 'f5', date: '2026-12-07', dong: '청담동', apt: '청담자이', area: 82.3, deposit: 178000, monthly: 0, floor: '21', type: '전세' },
+      { id: 'f6', date: '2026-12-06', dong: '삼성동', apt: '삼성힐스테이트1단지', area: 84.4, deposit: 165000, monthly: 0, floor: '11', type: '전세' },
+      { id: 'f7', date: '2026-12-06', dong: '대치동', apt: '대치아이파크', area: 84.9, deposit: 162000, monthly: 0, floor: '12', type: '전세' },
+      { id: 'f8', date: '2026-12-05', dong: '역삼동', apt: '역삼래미안', area: 84.7, deposit: 154000, monthly: 0, floor: '10', type: '전세' },
+      { id: 'f9', date: '2026-12-05', dong: '압구정동', apt: '현대7차', area: 144.2, deposit: 192000, monthly: 0, floor: '9', type: '전세' },
+      { id: 'f10', date: '2026-12-04', dong: '도곡동', apt: '타워팰리스1차', area: 124.6, deposit: 215000, monthly: 0, floor: '32', type: '전세' },
+      { id: 'f11', date: '2026-12-04', dong: '삼성동', apt: '삼성래미안2차', area: 84.9, deposit: 156000, monthly: 0, floor: '7', type: '전세' },
+      { id: 'f12', date: '2026-12-03', dong: '논현동', apt: '논현동부센트레빌', area: 84.9, deposit: 138000, monthly: 0, floor: '8', type: '전세' },
+      { id: 'f13', date: '2026-12-02', dong: '신사동', apt: '신사현대', area: 72.1, deposit: 142000, monthly: 0, floor: '5', type: '전세' },
+      { id: 'f14', date: '2026-12-01', dong: '역삼동', apt: '역삼푸르지오', area: 59.9, deposit: 118000, monthly: 0, floor: '15', type: '전세' }
     ];
 
     const FALLBACK_NEWS = [
-      { title: '[정책] 2026년 12월 세제개편안 통과… 1주택 실거주 중심 장특공제 개편 확정', link: 'https://m.search.naver.com/search.naver?query=%EB%B6%80%EB%8F%99%EC%82%B0+%EC%84%B8%EC%A0%9C%EA%B0%9C%ED%8E%B8%EC%95%88', pubDate: '2026-12-08' },
-      { title: '[강남] 대치·도곡·압구정 84㎡ 전세 16~19억 강보합… 학군·직주근접 수요 견조', link: 'https://m.search.naver.com/search.naver?query=%EA%B0%95%EB%82%A8%EA%B5%AC+%EC%A0%84%EC%84%B8+%EC%8B%9C%EC%84%B8', pubDate: '2026-12-07' },
-      { title: '[재건축] 압구정 2구역(신현대) 사업시행인가 속도… 전세 계약 시 이주 특약 점검 필수', link: 'https://m.search.naver.com/search.naver?query=%EC%95%95%EA%B5%AC%EC%A0%95+%EC%9E%AC%EA%B1%B4%EC%B6%95+%EC%9D%B4%EC%A3%BC', pubDate: '2026-12-06' },
-      { title: '[금융] 수도권 7억 초과 전세 세입자, SGI 서울보증보험 가입 및 선순위 말소 특약 필수', link: 'https://m.search.naver.com/search.naver?query=SGI+%EC%A0%84%EC%84%B8%EB%B3%B4%EC%A6%9D%EB%B3%B4%ED%97%98', pubDate: '2026-12-05' }
+      { title: '[정책] 2026년 12월 세제개편안 통과… 1주택 실거주 중심 장특공제 개편 확정', link: 'https://m.search.naver.com/search.naver?where=m&query=%EB%B6%80%EB%8F%99%EC%82%B0+%EC%84%B8%EC%A0%9C%EA%B0%9C%ED%8E%B8%EC%95%88', pubDate: '2026-12-08' },
+      { title: '[강남] 압구정·대치·도곡 13~20억 전세 강보합… 학군·직주근접 수요 견조', link: 'https://m.search.naver.com/search.naver?where=m&query=%EA%B0%95%EB%82%A8%EA%B5%AC+%EC%A0%84%EC%84%B8+%EC%8B%9C%EC%84%B8', pubDate: '2026-12-07' },
+      { title: '[재건축] 압구정 2구역(신현대) 사업시행인가 속도… 전세 계약 시 이주 특약 점검 필수', link: 'https://m.search.naver.com/search.naver?where=m&query=%EC%95%95%EA%B5%AC%EC%A0%95+%EC%9E%AC%EA%B1%B4%EC%B6%95+%EC%9D%B4%EC%A3%BC', pubDate: '2026-12-06' },
+      { title: '[금융] 수도권 7억 초과 전세 세입자, SGI 서울보증보험 가입 및 선순위 말소 특약 필수', link: 'https://m.search.naver.com/search.naver?where=m&query=SGI+%EC%A0%84%EC%84%B8%EB%B3%B4%EC%A6%9D%EB%B3%B4%ED%97%98', pubDate: '2026-12-05' }
     ];
 
-    // 5. CENTRALIZED NAVER REAL ESTATE DIRECT MAP & SEARCH HELPERS
-    const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+    // =========================================================================
+    // 5. APPLICATION STATE & STORAGE
+    // =========================================================================
+    const BUDGET_KEY = 'gangnam_radar_budget_v35';
+    const WATCHLIST_KEY = 'gangnam_radar_watchlist_v35';
 
-    /**
-     * Returns direct Naver Real Estate map URL centered on exact neighborhood or complex,
-     * pre-filtered to APT + 전세 (B1). Never links to generic homepage.
-     */
-    function getNaverLandMapUrl(dongName, customLat, customLng, zoomOverride) {
-      const cfg = DONG_CONFIG[dongName] || DONG_CONFIG['압구정동'];
-      const lat = (typeof customLat === 'number' && !isNaN(customLat)) ? customLat : cfg.lat;
-      const lng = (typeof customLng === 'number' && !isNaN(customLng)) ? customLng : cfg.lng;
-      const zoom = zoomOverride || 15;
-      const cortarNo = cfg.cortarNo;
-
-      if (isMobile) {
-        return `https://m.land.naver.com/map/${lat}:${lng}:${zoom}:${cortarNo}/APT/B1`;
-      }
-      return `https://new.land.naver.com/complexes?ms=${lat},${lng},${zoom}&a=APT&b=B1&e=RETAIL`;
-    }
-
-    /**
-     * Secondary helper: Naver Search URL for neighborhood or specific apartment complex jeonse.
-     */
-    function getNaverSearchUrl(dongName, aptName) {
-      const query = '강남구 ' + dongName + (aptName ? ' ' + aptName : '') + ' 아파트 전세';
-      return `https://${isMobile ? 'm.' : ''}search.naver.com/search.naver?query=${encodeURIComponent(query)}`;
-    }
-
-    // 6. APPLICATION STATE
     let state = {
-      activeTab: 'dongs',
-      budgetMin: 15.0,
+      activeTab: 'overview',
+      budgetMin: 13.0,
       budgetMax: 20.0,
       budgetFilterOnly: true,
-      interestDongs: [...DEFAULT_INTEREST_DONGS],
-      complexes: [...DEFAULT_COMPLEXES],
+      watchlist: [...DEFAULT_WATCHLIST],
       transactions: [...FALLBACK_TRANSACTIONS],
       news: [...FALLBACK_NEWS],
+      txDongFilter: 'ALL',
       txSearch: '',
-      txSort: 'date_desc',
       trendDong: '압구정동',
-      houseOwnership: 'none', // 'none' (무주택) | 'one' (1주택)
       isGithubSynced: false,
       updatedAt: ''
     };
 
     let trendChart = null;
 
-    // 7. UTILITIES
+    function loadSavedState() {
+      try {
+        const b = JSON.parse(localStorage.getItem(BUDGET_KEY));
+        if (b && typeof b.min === 'number' && typeof b.max === 'number') {
+          state.budgetMin = b.min;
+          state.budgetMax = b.max;
+        }
+      } catch {}
+
+      try {
+        const w = JSON.parse(localStorage.getItem(WATCHLIST_KEY));
+        if (Array.isArray(w) && w.length > 0) {
+          state.watchlist = w;
+        }
+      } catch {}
+    }
+
+    function saveBudget() {
+      try { localStorage.setItem(BUDGET_KEY, JSON.stringify({ min: state.budgetMin, max: state.budgetMax })); } catch {}
+    }
+
+    function saveWatchlist() {
+      try { localStorage.setItem(WATCHLIST_KEY, JSON.stringify(state.watchlist)); } catch {}
+    }
+
+    // =========================================================================
+    // 6. UTILITIES (TOAST & CLIPBOARD)
+    // =========================================================================
     function showToast(msg) {
       const container = document.getElementById('toastContainer');
       const el = document.createElement('div');
@@ -771,62 +762,37 @@
         el.style.opacity = '0';
         el.style.transition = 'opacity 0.25s';
         setTimeout(() => el.remove(), 250);
-      }, 2500);
+      }, 2400);
     }
 
-    function copyTextToClipboard(text) {
+    function copyText(text) {
       try {
-        const el = document.createElement('textarea');
-        el.value = text;
-        el.style.position = 'fixed';
-        el.style.opacity = '0';
-        document.body.appendChild(el);
-        el.focus();
-        el.select();
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
         const ok = document.execCommand('copy');
-        document.body.removeChild(el);
+        document.body.removeChild(ta);
         if (ok) {
-          showToast(`'${text}' 단지명이 복사되었습니다.`);
+          showToast(`'${text}' 복사 완료!`);
           return;
         }
       } catch {}
       showToast(`복사 텍스트: ${text}`);
     }
 
-    function loadSavedSettings() {
-      try {
-        const b = JSON.parse(localStorage.getItem('gangnam_radar_budget_v34'));
-        if (b && typeof b.min === 'number' && typeof b.max === 'number') {
-          state.budgetMin = b.min;
-          state.budgetMax = b.max;
-        }
-      } catch {}
-      try {
-        const d = JSON.parse(localStorage.getItem('gangnam_radar_dongs_v34'));
-        if (Array.isArray(d) && d.length > 0) {
-          const valid = d.filter(name => Boolean(DONG_CONFIG[name]));
-          if (valid.length > 0) state.interestDongs = valid;
-        }
-      } catch {}
-      try {
-        const c = JSON.parse(localStorage.getItem('gangnam_radar_complexes_v34'));
-        if (Array.isArray(c) && c.length > 0) {
-          state.complexes = c;
-        }
-      } catch {}
+    function evaluateBudget(eok) {
+      if (eok < state.budgetMin) return { label: '예산 미만', cls: 'bg-sky-50 text-sky-700 border-sky-200' };
+      if (eok > state.budgetMax) return { label: '예산 초과', cls: 'bg-rose-50 text-rose-600 border-rose-200' };
+      return { label: '예산 내 적정', cls: 'bg-emerald-50 text-emerald-700 border-emerald-200' };
     }
 
-    function saveBudget() {
-      try { localStorage.setItem('gangnam_radar_budget_v34', JSON.stringify({ min: state.budgetMin, max: state.budgetMax })); } catch {}
-    }
-    function saveDongs() {
-      try { localStorage.setItem('gangnam_radar_dongs_v34', JSON.stringify(state.interestDongs)); } catch {}
-    }
-    function saveComplexes() {
-      try { localStorage.setItem('gangnam_radar_complexes_v34', JSON.stringify(state.complexes)); } catch {}
-    }
-
-    // 8. GITHUB DATA SYNC
+    // =========================================================================
+    // 7. GITHUB ACTIONS JSON FETCH (./data/gangnam_data.json)
+    // =========================================================================
     async function fetchGangnamData(manual = false) {
       const icon = document.getElementById('refreshIcon');
       const dot = document.getElementById('syncStatusDot');
@@ -835,14 +801,20 @@
 
       try {
         const res = await fetch(`./data/gangnam_data.json?t=${Date.now()}`, { cache: 'no-store' });
-        if (!res.ok) throw new Error('JSON not found');
+        if (!res.ok) throw new Error('JSON not available');
         const data = await res.json();
 
         state.isGithubSynced = true;
         state.updatedAt = data.updated_at || '방금 업데이트됨';
+
         if (Array.isArray(data.transactions) && data.transactions.length > 0) {
-          // Exclude 개포동, 일원동 from loaded transactions as well
-          state.transactions = data.transactions.filter(tx => Boolean(DONG_CONFIG[tx.dong]));
+          // Keep 전세 (type === '전세' or monthly === 0) and exclude 개포동, 일원동
+          const cleaned = data.transactions.filter(tx => {
+            const isJeonse = tx.type === '전세' || Number(tx.monthly || 0) === 0;
+            const isActiveDong = ACTIVE_DONGS.includes(tx.dong);
+            return isJeonse && isActiveDong;
+          });
+          if (cleaned.length > 0) state.transactions = cleaned;
         }
         if (Array.isArray(data.news) && data.news.length > 0) {
           state.news = data.news;
@@ -855,33 +827,32 @@
       } catch {
         state.isGithubSynced = false;
         dot.className = 'w-2 h-2 rounded-full bg-amber-400 shrink-0';
-        text.textContent = '기본 데이터 모드 (GitHub 연동 대기)';
-        document.getElementById('newsSourceBadge').textContent = '기본 큐레이션';
-        if (manual) showToast('기본 데이터 모드(2026년 12월 기준)로 표시합니다.');
+        text.textContent = '샘플 데이터 모드 (GitHub 연동 대기)';
+        document.getElementById('newsSourceBadge').textContent = '샘플 데이터';
+        if (manual) showToast('샘플 데이터 모드(2026년 12월 기준)로 표시합니다.');
       } finally {
         if (manual) setTimeout(() => icon.classList.remove('animate-spin'), 400);
         renderAll();
       }
     }
 
-    // 9. BUDGET EVALUATION & BAR UI
-    function evaluateBudget(eok) {
-      if (eok < state.budgetMin) return { label: '예산 미만', cls: 'bg-sky-50 text-sky-700 border-sky-200' };
-      if (eok > state.budgetMax) return { label: '예산 초과', cls: 'bg-rose-50 text-rose-600 border-rose-200' };
-      return { label: '예산 내 적정', cls: 'bg-emerald-50 text-emerald-700 border-emerald-200' };
-    }
-
+    // =========================================================================
+    // 8. BUDGET BAR UI & SYNC
+    // =========================================================================
     function updateBudgetBarUI() {
-      document.getElementById('budgetDisplayRange').textContent = `${state.budgetMin.toFixed(1)}억 ~ ${state.budgetMax.toFixed(1)}억`;
+      const rangeText = (state.budgetMin === 0 && state.budgetMax >= 50)
+        ? '전체 (제한 없음)'
+        : `${state.budgetMin.toFixed(1)}억 ~ ${state.budgetMax.toFixed(1)}억`;
+
+      document.getElementById('budgetDisplayRange').textContent = rangeText;
       document.getElementById('budgetMinInput').value = state.budgetMin.toFixed(1);
       document.getElementById('budgetMaxInput').value = state.budgetMax.toFixed(1);
-      document.getElementById('interestDongCount').textContent = state.interestDongs.length;
 
       document.querySelectorAll('.budget-preset-btn').forEach(btn => {
         const pMin = parseFloat(btn.dataset.min);
         const pMax = parseFloat(btn.dataset.max);
         const active = Math.abs(pMin - state.budgetMin) < 0.05 && Math.abs(pMax - state.budgetMax) < 0.05;
-        btn.className = `budget-preset-btn shrink-0 px-3 py-1.5 rounded-xl text-xs transition ${
+        btn.className = `budget-preset-btn shrink-0 min-h-[38px] px-3 py-1.5 rounded-xl text-xs transition ${
           active ? 'font-bold bg-navy-900 text-white shadow-sm' : 'font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200'
         }`;
       });
@@ -904,101 +875,92 @@
       }
     }
 
-    // Helper: match transaction to known complex coordinates if available
-    function findComplexCoordsForTx(dong, apt) {
-      const clean = (apt || '').replace(/\s+/g, '').toLowerCase();
-      const hit = state.complexes.find(c => {
-        if (c.dong !== dong || !c.lat || !c.lng) return false;
-        const cName = c.apt.replace(/\s+/g, '').toLowerCase();
-        return clean.includes(cName) || cName.includes(clean);
-      });
-      return hit ? { lat: hit.lat, lng: hit.lng, zoom: 17 } : { lat: null, lng: null, zoom: 15 };
-    }
-
-    // 10. TAB 1: 관심동네 RENDER
-    function renderDongsTab() {
+    // =========================================================================
+    // 9. TAB 1: 관심동네 (overview)
+    // =========================================================================
+    function renderOverviewTab() {
       const grid = document.getElementById('dongCardsGrid');
-      grid.innerHTML = state.interestDongs.map(dong => {
-        const cfg = DONG_CONFIG[dong];
-        if (!cfg) return '';
-        const dongJeonseTxs = state.transactions.filter(tx => tx.dong === dong && (!tx.monthly || tx.monthly === 0));
-        const evalRes = evaluateBudget(cfg.avg84Eok);
-        const mapUrl = getNaverLandMapUrl(dong, null, null, 15);
+      grid.innerHTML = ACTIVE_DONGS.map(dong => {
+        const meta = DONG_META[dong];
+        const inBudgetCount = state.transactions.filter(tx => {
+          if (tx.dong !== dong) return false;
+          const eok = tx.deposit / 10000;
+          return eok >= state.budgetMin && eok <= state.budgetMax;
+        }).length;
+
+        const evalRes = evaluateBudget(meta.avg84Eok);
+        const nUrl = naverDongUrl(dong);
+        const hUrl = hogangnonoUrl('강남구 ' + dong);
 
         return `
-          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition p-4 sm:p-5 flex flex-col justify-between gap-3.5">
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition p-4 flex flex-col justify-between gap-3">
             <div>
-              <div class="flex items-center justify-between gap-2">
-                <div class="flex items-center gap-2">
-                  <h3 class="text-base sm:text-lg font-extrabold text-navy-900">${dong}</h3>
-                  <span class="px-2 py-0.5 rounded-full bg-rose-50 text-rose-600 text-[11px] font-bold">3개월 +${cfg.change3m}%</span>
-                </div>
+              <div class="flex items-center justify-between gap-1.5">
+                <h3 class="text-base font-extrabold text-navy-900">${dong}</h3>
                 <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${evalRes.cls}">${evalRes.label}</span>
               </div>
-
-              <div class="mt-3 grid grid-cols-3 gap-2 bg-slate-50 rounded-xl p-3 text-center">
+              <div class="mt-2.5 grid grid-cols-3 gap-1.5 bg-slate-50 rounded-xl p-2.5 text-center">
                 <div>
                   <div class="text-[10px] text-slate-400 font-semibold">84㎡ 평균</div>
-                  <div class="text-sm sm:text-base font-extrabold text-navy-900 mt-0.5">${cfg.avg84Eok.toFixed(1)}억</div>
+                  <div class="text-sm font-extrabold text-navy-900 mt-0.5">${meta.avg84Eok.toFixed(1)}억</div>
                 </div>
                 <div class="border-x border-slate-200/80">
-                  <div class="text-[10px] text-slate-400 font-semibold">전세가율</div>
-                  <div class="text-sm sm:text-base font-extrabold text-emerald-600 mt-0.5">${cfg.jeonseRatio}%</div>
+                  <div class="text-[10px] text-slate-400 font-semibold">3개월</div>
+                  <div class="text-sm font-extrabold text-rose-600 mt-0.5">+${meta.change3m}%</div>
                 </div>
                 <div>
-                  <div class="text-[10px] text-slate-400 font-semibold">최근 실거래</div>
-                  <div class="text-sm sm:text-base font-extrabold text-indigo-700 mt-0.5">${dongJeonseTxs.length}건</div>
+                  <div class="text-[10px] text-slate-400 font-semibold">예산 내</div>
+                  <div class="text-sm font-extrabold text-emerald-700 mt-0.5">${inBudgetCount}건</div>
                 </div>
               </div>
             </div>
 
-            <div class="flex items-center gap-2">
-              <a href="${mapUrl}" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1 py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-xs font-extrabold shadow-sm transition">
-                <span>${dong} 네이버 전세 지도 ↗</span>
+            <div class="grid grid-cols-2 gap-1.5">
+              <a href="${nUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center min-h-[40px] px-2 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-[11px] font-extrabold text-center shadow-sm transition">
+                네이버 전세 매물 ↗
               </a>
-              <button type="button" data-goto-chart="${dong}" class="px-3 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy-900 text-xs font-bold transition">
-                차트
-              </button>
+              <a href="${hUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center min-h-[40px] px-2 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200/80 text-indigo-700 text-[11px] font-extrabold text-center transition">
+                호갱노노 지도 ↗
+              </a>
             </div>
           </div>
         `;
       }).join('');
 
-      grid.querySelectorAll('[data-goto-chart]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.trendDong = btn.dataset.gotoChart;
-          switchTab('trends');
+      // Populate Dong Filter Dropdown once
+      const dongSelect = document.getElementById('txDongFilter');
+      if (dongSelect.options.length <= 1) {
+        ACTIVE_DONGS.forEach(d => {
+          const opt = document.createElement('option');
+          opt.value = d;
+          opt.textContent = d;
+          dongSelect.appendChild(opt);
         });
-      });
+      }
 
-      // Recent Transactions Table
+      // Filter Transactions
       const q = state.txSearch.trim().toLowerCase();
-      let filtered = state.transactions.filter(tx => {
-        if (!state.interestDongs.includes(tx.dong)) return false;
-        if (tx.monthly && tx.monthly > 0) return false;
+      const filtered = state.transactions.filter(tx => {
+        if (!ACTIVE_DONGS.includes(tx.dong)) return false;
+        if (state.txDongFilter !== 'ALL' && tx.dong !== state.txDongFilter) return false;
         const eok = tx.deposit / 10000;
         if (state.budgetFilterOnly && (eok < state.budgetMin || eok > state.budgetMax)) return false;
         if (q && !`${tx.dong} ${tx.apt}`.toLowerCase().includes(q)) return false;
         return true;
-      });
+      }).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
 
-      if (state.txSort === 'price_asc') filtered.sort((a, b) => a.deposit - b.deposit);
-      else if (state.txSort === 'price_desc') filtered.sort((a, b) => b.deposit - a.deposit);
-      else filtered.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-
-      document.getElementById('dongTabTxBadge').textContent = `${filtered.length}건`;
-      const tbody = document.getElementById('dongTabTxBody');
+      document.getElementById('overviewTxCount').textContent = `${filtered.length}건`;
+      const tbody = document.getElementById('overviewTxBody');
 
       if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-xs text-slate-400">현재 예산(${state.budgetMin.toFixed(1)}~${state.budgetMax.toFixed(1)}억) 조건에 맞는 실거래가 없습니다.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-xs text-slate-400">선택한 조건(${state.budgetMin.toFixed(1)}~${state.budgetMax.toFixed(1)}억)에 맞는 전세 실거래가 없습니다.</td></tr>`;
         return;
       }
 
-      tbody.innerHTML = filtered.slice(0, 35).map(tx => {
+      tbody.innerHTML = filtered.slice(0, 40).map(tx => {
         const eok = +(tx.deposit / 10000).toFixed(2);
         const evalRes = evaluateBudget(eok);
-        const coords = findComplexCoordsForTx(tx.dong, tx.apt);
-        const rowMapUrl = getNaverLandMapUrl(tx.dong, coords.lat, coords.lng, coords.zoom);
+        const aptUrl = naverAptUrl(tx.dong, tx.apt);
 
         return `
           <tr class="hover:bg-slate-50 transition">
@@ -1013,18 +975,41 @@
             </td>
             <td class="py-3 px-2 text-right font-extrabold text-navy-900 whitespace-nowrap">${eok.toFixed(2)}억</td>
             <td class="py-3 pl-2 pr-4 sm:pr-5 text-right whitespace-nowrap">
-              <a href="${rowMapUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-[11px] font-extrabold transition">
-                지도 ↗
-              </a>
+              <div class="inline-flex items-center gap-1">
+                <a href="${aptUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center min-h-[32px] px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-[11px] font-extrabold transition">
+                  네이버 ↗
+                </a>
+                <button type="button" data-copy-apt="${tx.apt}" class="inline-flex items-center justify-center min-h-[32px] px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-[11px] font-bold transition">
+                  복사
+                </button>
+              </div>
             </td>
           </tr>
         `;
       }).join('');
+
+      tbody.querySelectorAll('[data-copy-apt]').forEach(btn => {
+        btn.addEventListener('click', () => copyText(btn.dataset.copyApt));
+      });
     }
 
-    // 11. TAB 2: 시세·호가 RENDER
-    const budgetLinesPlugin = {
-      id: 'budgetLinesPlugin',
+    // =========================================================================
+    // 10. TAB 2: 시세·호가 (trends) + CHART.JS BUDGET ZONE
+    // =========================================================================
+    const budgetZonePlugin = {
+      id: 'budgetZonePlugin',
+      beforeDatasetsDraw(chart) {
+        const { ctx, chartArea: { left, right, top, bottom }, scales: { y } } = chart;
+        if (!y) return;
+        const yMaxPos = Math.max(top, Math.min(bottom, y.getPixelForValue(state.budgetMax)));
+        const yMinPos = Math.max(top, Math.min(bottom, y.getPixelForValue(state.budgetMin)));
+        if (yMinPos > yMaxPos) {
+          ctx.save();
+          ctx.fillStyle = 'rgba(16, 185, 129, 0.08)';
+          ctx.fillRect(left, yMaxPos, right - left, yMinPos - yMaxPos);
+          ctx.restore();
+        }
+      },
       afterDatasetsDraw(chart) {
         const { ctx, chartArea: { left, right, top, bottom }, scales: { y } } = chart;
         if (!y) return;
@@ -1062,13 +1047,13 @@
     };
 
     function renderTrendsTab() {
-      if (!DONG_CONFIG[state.trendDong]) state.trendDong = '압구정동';
+      if (!ACTIVE_DONGS.includes(state.trendDong)) state.trendDong = '압구정동';
 
       const pills = document.getElementById('trendDongPills');
-      pills.innerHTML = ALL_DONG_NAMES.map(dong => {
+      pills.innerHTML = ACTIVE_DONGS.map(dong => {
         const active = dong === state.trendDong;
         return `
-          <button type="button" data-trend-dong="${dong}" class="shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${
+          <button type="button" data-trend-dong="${dong}" class="shrink-0 min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${
             active ? 'bg-navy-900 text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
           }">${dong}</button>
         `;
@@ -1081,44 +1066,42 @@
         });
       });
 
-      const cfg = DONG_CONFIG[state.trendDong];
-      const evalRes = evaluateBudget(cfg.avg84Eok);
+      const meta = DONG_META[state.trendDong];
+      const evalRes = evaluateBudget(meta.avg84Eok);
 
       document.getElementById('trendDongTitle').textContent = state.trendDong;
       const badgeEl = document.getElementById('trendBudgetStatusBadge');
       badgeEl.textContent = evalRes.label;
-      badgeEl.className = `px-2 py-0.5 rounded text-[10px] font-bold border ${evalRes.cls}`;
+      badgeEl.className = `px-2 py-0.5 rounded-full text-[10px] font-bold border ${evalRes.cls}`;
 
-      document.getElementById('trendAvgSummary').textContent = `84㎡ 평균 ${cfg.avg84Eok.toFixed(1)}억 · 3개월 +${cfg.change3m}%`;
-      document.getElementById('trendGuideDesc').textContent = cfg.guide;
+      document.getElementById('trendAvgSummary').textContent = `84㎡ 평균 ${meta.avg84Eok.toFixed(1)}억 · 3개월 +${meta.change3m}%`;
+      document.getElementById('trendGuideDesc').textContent = meta.insight;
 
-      const mapLink = document.getElementById('trendNaverMapLink');
-      mapLink.href = getNaverLandMapUrl(state.trendDong, null, null, 15);
-      document.getElementById('trendNaverMapBtnText').textContent = `${state.trendDong} 네이버 전세 지도 바로가기 ↗`;
+      document.getElementById('trendNaverLink').href = naverDongUrl(state.trendDong);
+      document.getElementById('trendNaverBtnText').textContent = `네이버 ${state.trendDong} 전세 매물 ↗`;
 
-      const searchLink = document.getElementById('trendNaverSearchLink');
-      searchLink.href = getNaverSearchUrl(state.trendDong, '');
-      document.getElementById('trendNaverSearchBtnText').textContent = `${state.trendDong} 네이버 전세 검색 ↗`;
+      document.getElementById('trendHogangLink').href = hogangnonoUrl('강남구 ' + state.trendDong);
+      document.getElementById('trendHogangBtnText').textContent = `호갱노노 ${state.trendDong} 지도 ↗`;
 
-      document.getElementById('trendKpiAvg').textContent = `${cfg.avg84Eok.toFixed(1)}억`;
-      document.getElementById('trendKpi3m').textContent = `+${cfg.change3m}%`;
-      document.getElementById('trendKpiRatio').textContent = `${cfg.jeonseRatio}%`;
+      document.getElementById('trendKpiAvg').textContent = `${meta.avg84Eok.toFixed(1)}억`;
+      document.getElementById('trendKpi3m').textContent = `+${meta.change3m}%`;
+      document.getElementById('trendKpiRatio').textContent = `${meta.jeonseRatio}%`;
 
       const ctx = document.getElementById('trendChartCanvas').getContext('2d');
       if (trendChart) trendChart.destroy();
 
-      const minData = Math.min(...cfg.prices5y, state.budgetMin > 0 ? state.budgetMin : 999);
-      const maxData = Math.max(...cfg.prices5y, state.budgetMax < 50 ? state.budgetMax : 0);
+      const minData = Math.min(...meta.prices5y, state.budgetMin > 0 ? state.budgetMin : 999);
+      const maxData = Math.max(...meta.prices5y, state.budgetMax < 50 ? state.budgetMax : 0);
 
       trendChart = new Chart(ctx, {
         type: 'line',
         data: {
-          labels: cfg.labels5y,
+          labels: meta.labels5y,
           datasets: [{
             label: `${state.trendDong} 84㎡ 평균 전세가 (억원)`,
-            data: cfg.prices5y,
+            data: meta.prices5y,
             borderColor: '#0F172A',
-            backgroundColor: 'rgba(16, 185, 129, 0.12)',
+            backgroundColor: 'rgba(15, 23, 42, 0.08)',
             fill: true,
             borderWidth: 3,
             tension: 0.32,
@@ -1142,56 +1125,55 @@
             }
           }
         },
-        plugins: [budgetLinesPlugin]
+        plugins: [budgetZonePlugin]
       });
+    }
 
-      // Dong recent transactions
-      document.getElementById('trendTxDongName').textContent = state.trendDong;
-      const dongTxs = state.transactions
-        .filter(tx => tx.dong === state.trendDong && (!tx.monthly || tx.monthly === 0))
-        .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-      document.getElementById('trendTxCount').textContent = `${dongTxs.length}건`;
+    // =========================================================================
+    // 11. TAB 3: 관심단지 (watchlist)
+    // =========================================================================
+    function matchLatestTx(dong, apt, targetArea) {
+      const clean = (apt || '').replace(/\s+/g, '').toLowerCase();
+      const matches = state.transactions.filter(tx => {
+        if (tx.dong !== dong) return false;
+        const txApt = (tx.apt || '').replace(/\s+/g, '').toLowerCase();
+        return txApt.includes(clean) || clean.includes(txApt);
+      });
+      if (matches.length === 0) return null;
+      matches.sort((a, b) => Math.abs((a.area || 84) - targetArea) - Math.abs((b.area || 84) - targetArea));
+      return matches[0];
+    }
 
-      const tbody = document.getElementById('trendDongTxBody');
-      if (dongTxs.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-xs text-slate-400">해당 동네의 최근 실거래 내역이 없습니다.</td></tr>`;
+    function renderWatchlistTab() {
+      const grid = document.getElementById('watchlistGrid');
+      if (state.watchlist.length === 0) {
+        grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center text-xs text-slate-400">등록된 관심단지가 없습니다. 상단의 '+ 관심 단지 추가' 버튼을 눌러 추가해 보세요.</div>`;
         return;
       }
 
-      tbody.innerHTML = dongTxs.slice(0, 10).map(tx => {
-        const eok = +(tx.deposit / 10000).toFixed(2);
-        const coords = findComplexCoordsForTx(tx.dong, tx.apt);
-        const rowMapUrl = getNaverLandMapUrl(tx.dong, coords.lat, coords.lng, coords.zoom);
-        return `
-          <tr class="hover:bg-slate-50">
-            <td class="py-2.5 pl-3.5 pr-2 text-slate-500 whitespace-nowrap">${tx.date}</td>
-            <td class="py-2.5 px-2 font-bold text-navy-900">${tx.apt}</td>
-            <td class="py-2.5 px-2 text-slate-600 whitespace-nowrap">${Math.round(tx.area)}㎡ · ${tx.floor}층</td>
-            <td class="py-2.5 px-2 text-right font-extrabold text-navy-900 whitespace-nowrap">${eok.toFixed(2)}억</td>
-            <td class="py-2.5 pl-2 pr-3.5 text-right whitespace-nowrap">
-              <a href="${rowMapUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-2 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-[11px] font-bold">지도 ↗</a>
-            </td>
-          </tr>
-        `;
-      }).join('');
-    }
+      grid.innerHTML = state.watchlist.map(item => {
+        const matched = matchLatestTx(item.dong, item.apt, item.area);
+        let priceDisplay = '실거래 집계 중';
+        let metaDisplay = '국토부 신고 대기';
+        let badgeHtml = `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600">시세 대기</span>`;
 
-    // 12. TAB 3: 관심단지 RENDER
-    function renderComplexesTab() {
-      const grid = document.getElementById('complexCardsGrid');
-      grid.innerHTML = state.complexes.map(c => {
-        // Try matching live transaction; fallback to c.priceEok
-        const cleanApt = c.apt.replace(/\s+/g, '').toLowerCase();
-        const matched = state.transactions.find(tx =>
-          tx.dong === c.dong && (!tx.monthly || tx.monthly === 0) &&
-          ((tx.apt || '').replace(/\s+/g, '').toLowerCase().includes(cleanApt) || cleanApt.includes((tx.apt || '').replace(/\s+/g, '').toLowerCase()))
-        );
+        if (matched) {
+          const eok = +(matched.deposit / 10000).toFixed(2);
+          priceDisplay = `${eok.toFixed(2)}억`;
+          metaDisplay = `${matched.date} · ${Math.round(matched.area)}㎡ · ${matched.floor}층`;
+          if (eok > state.budgetMax) {
+            const over = +(eok - state.budgetMax).toFixed(1);
+            badgeHtml = `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-50 text-rose-600 border border-rose-200">예산 +${over.toFixed(1)}억 초과</span>`;
+          } else if (eok < state.budgetMin) {
+            badgeHtml = `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-50 text-sky-700 border border-sky-200">예산 미만</span>`;
+          } else {
+            badgeHtml = `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">예산 내 적정</span>`;
+          }
+        }
 
-        const actualEok = matched ? +(matched.deposit / 10000).toFixed(2) : Number(c.priceEok || 16.5);
-        const evalRes = evaluateBudget(actualEok);
-        const zoom = (c.lat && c.lng) ? 17 : 15;
-        const mapUrl = getNaverLandMapUrl(c.dong, c.lat, c.lng, zoom);
-        const searchUrl = getNaverSearchUrl(c.dong, c.apt);
+        const nUrl = naverAptUrl(item.dong, item.apt, item.customUrl);
+        const hUrl = hogangnonoUrl(`${item.dong} ${item.apt}`);
+        const hasCustom = item.customUrl && item.customUrl.trim().startsWith('http');
 
         return `
           <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition p-4 sm:p-5 flex flex-col justify-between gap-3.5">
@@ -1199,67 +1181,101 @@
               <div class="flex items-start justify-between gap-2">
                 <div>
                   <div class="flex items-center gap-1.5 flex-wrap">
-                    <span class="px-2 py-0.5 rounded bg-navy-900 text-white text-[11px] font-bold">${c.dong}</span>
-                    <span class="text-xs text-slate-500 font-semibold">전용 ${c.area}㎡</span>
+                    <span class="px-2 py-0.5 rounded bg-navy-900 text-white text-[11px] font-bold">${item.dong}</span>
+                    <span class="text-xs text-slate-500 font-semibold">희망 ${item.area}㎡</span>
+                    ${hasCustom ? '<span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">직접링크</span>' : ''}
                   </div>
-                  <h3 class="text-base sm:text-lg font-extrabold text-navy-900 mt-1">${c.apt}</h3>
+                  <h3 class="text-base sm:text-lg font-extrabold text-navy-900 mt-1">${item.apt}</h3>
                 </div>
-                <div class="flex items-center gap-1.5 shrink-0">
-                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${evalRes.cls}">${evalRes.label}</span>
-                  <button type="button" data-del-complex="${c.id}" class="p-1 rounded-lg text-slate-300 hover:text-rose-500 hover:bg-rose-50 transition" title="삭제">✕</button>
-                </div>
+                <div class="shrink-0">${badgeHtml}</div>
               </div>
 
               <div class="mt-3 grid grid-cols-2 gap-2.5 bg-slate-50 rounded-xl p-3">
                 <div>
-                  <div class="text-[10px] font-semibold text-slate-400">${matched ? '최근 매칭 실거래' : '예상 전세가'}</div>
-                  <div class="text-sm sm:text-base font-extrabold text-navy-900 mt-0.5">${actualEok.toFixed(1)}억</div>
-                  <div class="text-[11px] text-slate-500 mt-0.5 truncate">${matched ? `${matched.date} · ${matched.floor}층` : '기준 시세'}</div>
+                  <div class="text-[10px] font-semibold text-slate-400">최근 매칭 실거래</div>
+                  <div class="text-sm sm:text-base font-extrabold text-navy-900 mt-0.5">${priceDisplay}</div>
+                  <div class="text-[11px] text-slate-500 mt-0.5 truncate">${metaDisplay}</div>
                 </div>
                 <div class="border-l border-slate-200/80 pl-2.5">
-                  <div class="text-[10px] font-semibold text-slate-400">핵심 메모</div>
-                  <div class="text-xs font-bold text-slate-700 mt-1 line-clamp-2">${c.memo || '관심 단지'}</div>
+                  <div class="text-[10px] font-semibold text-slate-400">메모</div>
+                  <div class="text-xs font-bold text-slate-700 mt-1 line-clamp-2">${item.memo || '관심 단지'}</div>
                 </div>
               </div>
             </div>
 
-            <div class="grid grid-cols-3 gap-1.5 pt-0.5">
-              <a href="${mapUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center py-2 px-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-[11px] font-extrabold text-center shadow-sm transition">
-                네이버 단지 전세 지도 ↗
-              </a>
-              <a href="${searchUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center py-2 px-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-[11px] font-bold text-center transition">
-                네이버 매물검색 ↗
-              </a>
-              <button type="button" data-copy-apt="${c.apt}" class="inline-flex items-center justify-center py-2 px-2 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 text-[11px] font-bold text-center transition">
-                단지명 복사
-              </button>
+            <div class="space-y-1.5">
+              <div class="grid grid-cols-2 gap-1.5">
+                <a href="${nUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center min-h-[42px] px-2 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-xs font-extrabold text-center shadow-sm transition">
+                  네이버 전세 매물 ↗
+                </a>
+                <a href="${hUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center min-h-[42px] px-2 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200/80 text-indigo-700 text-xs font-extrabold text-center transition">
+                  호갱노노 ↗
+                </a>
+              </div>
+              <div class="grid grid-cols-3 gap-1.5">
+                <button type="button" data-copy-apt="${item.apt}" class="min-h-[36px] px-2 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold transition">단지명 복사</button>
+                <button type="button" data-edit-id="${item.id}" class="min-h-[36px] px-2 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy-900 text-[11px] font-bold transition">수정</button>
+                <button type="button" data-del-id="${item.id}" class="min-h-[36px] px-2 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-[11px] font-bold transition">삭제</button>
+              </div>
             </div>
           </div>
         `;
       }).join('');
 
-      grid.querySelectorAll('[data-del-complex]').forEach(btn => {
+      grid.querySelectorAll('[data-copy-apt]').forEach(btn => {
+        btn.addEventListener('click', () => copyText(btn.dataset.copyApt));
+      });
+      grid.querySelectorAll('[data-edit-id]').forEach(btn => {
+        btn.addEventListener('click', () => openComplexModal(Number(btn.dataset.editId)));
+      });
+      grid.querySelectorAll('[data-del-id]').forEach(btn => {
         btn.addEventListener('click', () => {
-          const id = Number(btn.dataset.delComplex);
-          state.complexes = state.complexes.filter(item => item.id !== id);
-          saveComplexes();
-          renderComplexesTab();
+          const id = Number(btn.dataset.delId);
+          state.watchlist = state.watchlist.filter(x => x.id !== id);
+          saveWatchlist();
+          renderWatchlistTab();
           showToast('관심단지에서 삭제되었습니다.');
         });
       });
-
-      grid.querySelectorAll('[data-copy-apt]').forEach(btn => {
-        btn.addEventListener('click', () => copyTextToClipboard(btn.dataset.copyApt));
-      });
     }
 
-    // 13. TAB 4: 대출·보증 RENDER
+    function openComplexModal(editId = null) {
+      const modal = document.getElementById('complexModal');
+      const title = document.getElementById('complexModalTitle');
+      const submitBtn = document.getElementById('submitComplexBtn');
+
+      if (editId !== null) {
+        const target = state.watchlist.find(x => x.id === editId);
+        if (!target) return;
+        title.textContent = '관심 단지 수정';
+        submitBtn.textContent = '수정 완료';
+        document.getElementById('complexEditId').value = String(target.id);
+        document.getElementById('complexDongInput').value = target.dong;
+        document.getElementById('complexAreaInput').value = target.area;
+        document.getElementById('complexNameInput').value = target.apt;
+        document.getElementById('complexMemoInput').value = target.memo || '';
+        document.getElementById('complexCustomUrlInput').value = target.customUrl || '';
+      } else {
+        title.textContent = '+ 관심 단지 추가';
+        submitBtn.textContent = '등록하기';
+        document.getElementById('complexForm').reset();
+        document.getElementById('complexEditId').value = '';
+        document.getElementById('complexAreaInput').value = '84';
+      }
+      modal.classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // 12. TAB 4: 대출·보증 (finance)
+    // =========================================================================
     function syncMidpointBudgetToLoan(showMsg = false) {
-      const mid = +((state.budgetMin + state.budgetMax) / 2).toFixed(1);
+      const mid = state.budgetMax >= 50
+        ? 16.5
+        : +((state.budgetMin + state.budgetMax) / 2).toFixed(1);
       document.getElementById('loanDepositInput').value = mid.toFixed(1);
       document.getElementById('loanDepositRange').value = Math.min(30, Math.max(5, mid));
       updateLoanAndInsurance('deposit');
-      if (showMsg) showToast(`현재 목표예산 중간값(${mid.toFixed(1)}억)을 보증금에 적용했습니다.`);
+      if (showMsg) showToast(`목표 예산 중간값(${mid.toFixed(1)}억)을 보증금에 적용했습니다.`);
     }
 
     function updateLoanAndInsurance(source = 'deposit') {
@@ -1279,7 +1295,6 @@
       if (source === 'loan') {
         equity = Math.max(0, +(deposit - loan).toFixed(1));
         eqInput.value = equity.toFixed(1);
-        eqRange.value = Math.min(25, Math.max(0, equity));
       } else {
         loan = Math.max(0, +(deposit - equity).toFixed(1));
         loanInput.value = loan.toFixed(1);
@@ -1287,7 +1302,7 @@
 
       depRange.value = Math.min(30, Math.max(5, deposit));
       eqRange.value = Math.min(25, Math.max(0, equity));
-      rateRange.value = Math.min(6.5, Math.max(2.5, rate));
+      rateRange.value = Math.min(7.0, Math.max(2.0, rate));
 
       const loanMan = loan * 10000;
       const monthlyMan = Math.round((loanMan * (rate / 100)) / 12);
@@ -1298,7 +1313,7 @@
 
       const scenarios = [
         { name: '금리 하락 (-0.5%p)', r: Math.max(0.5, +(rate - 0.5).toFixed(1)), active: false },
-        { name: '기준 입력 금리', r: rate, active: true },
+        { name: '현재 입력 금리', r: rate, active: true },
         { name: '금리 상승 (+0.5%p)', r: +(rate + 0.5).toFixed(1), active: false }
       ];
 
@@ -1307,16 +1322,15 @@
         const yInt = Math.round(loanMan * (sc.r / 100));
         return `
           <tr class="${sc.active ? 'bg-emerald-50/70 font-bold text-navy-900' : 'text-slate-600'}">
-            <td class="py-2 pl-3.5">${sc.name}</td>
-            <td class="py-2 font-semibold">${sc.r.toFixed(1)}%</td>
-            <td class="py-2 text-right font-bold">${mInt.toLocaleString()}만원</td>
-            <td class="py-2 pr-3.5 text-right">${yInt.toLocaleString()}만원</td>
+            <td class="py-2.5 pl-3.5">${sc.name}</td>
+            <td class="py-2.5 font-semibold">${sc.r.toFixed(1)}%</td>
+            <td class="py-2.5 text-right font-bold">${mInt.toLocaleString()}만원</td>
+            <td class="py-2.5 pr-3.5 text-right">${yInt.toLocaleString()}만원</td>
           </tr>
         `;
       }).join('');
 
       document.getElementById('insTargetDepositBadge').textContent = `${deposit.toFixed(1)}억`;
-      document.getElementById('insHouseStatusBadge').textContent = state.houseOwnership === 'none' ? '무주택' : '1주택';
       const over7 = deposit > 7.0;
 
       const cards = [
@@ -1324,19 +1338,19 @@
           agency: 'HUG 주택도시보증공사',
           status: over7 ? '가입 불가 (수도권 7억 초과)' : '가입 가능 (공시가 126% 이내)',
           cls: over7 ? 'bg-rose-50 text-rose-600 border-rose-200' : 'bg-emerald-50 text-emerald-700 border-emerald-200',
-          desc: over7 ? '수도권 보증금 7억 원 초과 주택은 HUG 보증보험 대상에서 제외됩니다.' : '수도권 7억 원 이하 요건 충족.'
+          desc: over7 ? '수도권 보증금 7억 원 초과 주택은 HUG 전세보증보험 가입 대상에서 제외됩니다.' : '수도권 7억 원 이하 요건 충족.'
         },
         {
           agency: 'HF 한국주택금융공사',
           status: over7 ? '가입 불가 (수도권 7억 초과)' : '가입 가능 (주택가격 90% 이내)',
           cls: over7 ? 'bg-rose-50 text-rose-600 border-rose-200' : 'bg-emerald-50 text-emerald-700 border-emerald-200',
-          desc: over7 ? '수도권 보증금 7억 원 상한 규정으로 가입이 불가합니다.' : '수도권 7억 원 이하 요건 충족.'
+          desc: over7 ? 'HF 전세보증보험 역시 수도권 7억 원 상한 규정으로 가입이 불가합니다.' : '수도권 7억 원 이하 요건 충족.'
         },
         {
           agency: 'SGI 서울보증보험',
-          status: '가입 가능 (아파트 한도 제한 없음)',
+          status: '가입 대상 (아파트 한도 제한 없음)',
           cls: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-          desc: `보증금 ${deposit.toFixed(1)}억 전액 보증 가능. 등기부 선순위 근저당이 없는 깨끗한 물건(또는 잔금 말소 특약) 필수.`
+          desc: `보증금 ${deposit.toFixed(1)}억 전액 보증 가능. 선순위 근저당 0원(또는 잔금일 전액 말소 특약) 및 KB시세 100% 이내 요건을 확인하세요.`
         }
       ];
 
@@ -1352,22 +1366,22 @@
     }
 
     function renderFinanceDongPills() {
-      const container = document.getElementById('financeDongMapPills');
-      container.innerHTML = state.interestDongs.map(dong => {
-        const url = getNaverLandMapUrl(dong, null, null, 15);
-        return `
-          <a href="${url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 text-xs font-extrabold transition">
-            <span>${dong} 전세 지도 ↗</span>
-          </a>
-        `;
-      }).join('');
+      const container = document.getElementById('financeDongPills');
+      container.innerHTML = ACTIVE_DONGS.map(dong => `
+        <a href="${naverDongUrl(dong)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center min-h-[40px] px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 text-xs font-extrabold transition">
+          ${dong} 전세 매물 ↗
+        </a>
+      `).join('');
     }
 
-    // 14. TAB 5: 세금·재건축 RENDER
-    function renderRedevTab() {
+    // =========================================================================
+    // 13. TAB 5: 세금·재건축 (policy)
+    // =========================================================================
+    function renderPolicyTab() {
       const grid = document.getElementById('apgujeongZonesGrid');
       grid.innerHTML = APGUJEONG_ZONES.map(z => {
-        const zoneMapUrl = getNaverLandMapUrl('압구정동', z.lat, z.lng, 16);
+        const nUrl = naverAptUrl('압구정동', z.searchKey);
+        const hUrl = hogangnonoUrl(z.searchKey);
         return `
           <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 sm:p-5 flex flex-col justify-between gap-3">
             <div>
@@ -1375,16 +1389,21 @@
                 <span class="text-base font-extrabold text-navy-900">압구정 ${z.zone}</span>
                 <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${z.badgeCls}">${z.stability}</span>
               </div>
-              <div class="text-xs font-bold text-slate-700 mt-1">${z.complex}</div>
+              <div class="text-xs font-bold text-slate-700 mt-1">${z.complexes}</div>
               <div class="mt-2.5 p-2.5 rounded-xl bg-slate-50 text-xs space-y-1">
                 <div class="flex justify-between"><span class="text-slate-500">예상 이주</span><span class="font-extrabold text-navy-900">${z.moveOut}</span></div>
                 <div class="text-[11px] text-slate-600 leading-snug">${z.stage}</div>
               </div>
             </div>
 
-            <a href="${zoneMapUrl}" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-xs font-extrabold shadow-sm transition">
-              ${z.zone} 네이버 전세 지도 ↗
-            </a>
+            <div class="grid grid-cols-2 gap-1.5">
+              <a href="${nUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center min-h-[40px] px-2 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-[11px] font-extrabold text-center shadow-sm transition">
+                네이버 전세 매물 ↗
+              </a>
+              <a href="${hUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center min-h-[40px] px-2 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200/80 text-indigo-700 text-[11px] font-extrabold text-center transition">
+                호갱노노 ↗
+              </a>
+            </div>
           </div>
         `;
       }).join('');
@@ -1400,6 +1419,9 @@
       `).join('');
     }
 
+    // =========================================================================
+    // 14. NAVIGATION & EVENT BINDINGS
+    // =========================================================================
     function switchTab(tabName) {
       state.activeTab = tabName;
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
@@ -1407,13 +1429,13 @@
 
       document.querySelectorAll('.desktop-tab').forEach(b => {
         const active = b.dataset.tab === tabName;
-        b.className = `desktop-tab px-3.5 py-1.5 rounded-xl text-xs transition ${
+        b.className = `desktop-tab px-3.5 py-2 rounded-xl text-xs transition ${
           active ? 'font-bold bg-white text-navy-900 shadow-sm' : 'font-semibold text-slate-300 hover:text-white hover:bg-white/10'
         }`;
       });
       document.querySelectorAll('.mobile-tab').forEach(b => {
         const active = b.dataset.tab === tabName;
-        b.className = `mobile-tab flex flex-col items-center justify-center py-1 rounded-xl ${
+        b.className = `mobile-tab flex flex-col items-center justify-center min-h-[48px] py-1 rounded-xl ${
           active ? 'text-navy-900 font-bold bg-slate-100/80' : 'text-slate-400 font-medium'
         }`;
       });
@@ -1424,14 +1446,13 @@
 
     function renderAll() {
       updateBudgetBarUI();
-      renderDongsTab();
+      renderOverviewTab();
       renderTrendsTab();
-      renderComplexesTab();
+      renderWatchlistTab();
       renderFinanceDongPills();
-      renderRedevTab();
+      renderPolicyTab();
     }
 
-    // 15. EVENT LISTENERS
     function initEvents() {
       document.querySelectorAll('.desktop-tab, .mobile-tab').forEach(btn => {
         btn.addEventListener('click', () => switchTab(btn.dataset.tab));
@@ -1439,10 +1460,12 @@
 
       document.getElementById('refreshDataBtn').addEventListener('click', () => fetchGangnamData(true));
 
+      // Budget Controls
       document.getElementById('applyBudgetBtn').addEventListener('click', () => applyBudgetFromInputs(true));
       ['budgetMinInput', 'budgetMaxInput'].forEach(id => {
-        const el = document.getElementById(id);
-        el.addEventListener('keydown', e => { if (e.key === 'Enter') applyBudgetFromInputs(true); });
+        document.getElementById(id).addEventListener('keydown', e => {
+          if (e.key === 'Enter') applyBudgetFromInputs(true);
+        });
       });
 
       document.querySelectorAll('.budget-preset-btn').forEach(btn => {
@@ -1455,98 +1478,60 @@
 
       document.getElementById('budgetFilterToggle').addEventListener('change', e => {
         state.budgetFilterOnly = e.target.checked;
-        renderAll();
+        renderOverviewTab();
       });
 
+      // Tab 1 Filters
+      document.getElementById('txDongFilter').addEventListener('change', e => {
+        state.txDongFilter = e.target.value;
+        renderOverviewTab();
+      });
       document.getElementById('txSearchInput').addEventListener('input', e => {
         state.txSearch = e.target.value;
-        renderDongsTab();
-      });
-      document.getElementById('txSortSelect').addEventListener('change', e => {
-        state.txSort = e.target.value;
-        renderDongsTab();
+        renderOverviewTab();
       });
 
-      // Interest Dongs Modal
-      const dongModal = document.getElementById('dongModal');
-      const openDongModal = () => {
-        document.getElementById('dongModalCheckboxes').innerHTML = ALL_DONG_NAMES.map(name => {
-          const checked = state.interestDongs.includes(name) ? 'checked' : '';
-          return `
-            <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer text-xs font-bold text-navy-900">
-              <input type="checkbox" value="${name}" ${checked} class="dong-checkbox rounded text-emerald-600 focus:ring-0" />
-              <span>${name}</span>
-            </label>
-          `;
-        }).join('');
-        dongModal.classList.remove('hidden');
-      };
+      // Tab 3 Watchlist Modal & Reset
+      const modal = document.getElementById('complexModal');
+      document.getElementById('openAddComplexBtn').addEventListener('click', () => openComplexModal(null));
+      document.getElementById('closeComplexModalBtn').addEventListener('click', () => modal.classList.add('hidden'));
+      document.getElementById('cancelComplexModalBtn').addEventListener('click', () => modal.classList.add('hidden'));
 
-      document.getElementById('openDongModalBtn').addEventListener('click', openDongModal);
-      document.getElementById('openDongModalBtn2').addEventListener('click', openDongModal);
-      document.getElementById('closeDongModalBtn').addEventListener('click', () => dongModal.classList.add('hidden'));
-      document.getElementById('saveDongModalBtn').addEventListener('click', () => {
-        const selected = [...document.querySelectorAll('.dong-checkbox:checked')].map(el => el.value);
-        if (selected.length === 0) {
-          showToast('최소 1개 이상의 동네를 선택해 주세요.');
-          return;
-        }
-        state.interestDongs = selected;
-        saveDongs();
-        dongModal.classList.add('hidden');
-        renderAll();
-        showToast('관심동네 설정이 저장되었습니다.');
+      document.getElementById('resetWatchlistBtn').addEventListener('click', () => {
+        state.watchlist = [...DEFAULT_WATCHLIST];
+        saveWatchlist();
+        renderWatchlistTab();
+        showToast('관심단지가 기본 8개 목록으로 복원되었습니다.');
       });
 
-      // Add Complex Modal
-      const complexModal = document.getElementById('addComplexModal');
-      document.getElementById('openAddComplexBtn').addEventListener('click', () => complexModal.classList.remove('hidden'));
-      document.getElementById('closeAddComplexBtn').addEventListener('click', () => complexModal.classList.add('hidden'));
-      document.getElementById('cancelAddComplexBtn').addEventListener('click', () => complexModal.classList.add('hidden'));
-
-      document.getElementById('addComplexForm').addEventListener('submit', e => {
+      document.getElementById('complexForm').addEventListener('submit', e => {
         e.preventDefault();
+        const editIdRaw = document.getElementById('complexEditId').value;
         const dong = document.getElementById('complexDongInput').value;
         const area = parseInt(document.getElementById('complexAreaInput').value, 10) || 84;
         const apt = document.getElementById('complexNameInput').value.trim();
-        const priceEok = parseFloat(document.getElementById('complexPriceInput').value) || 17.0;
         const memo = document.getElementById('complexMemoInput').value.trim();
+        const customUrl = document.getElementById('complexCustomUrlInput').value.trim();
         if (!apt) return;
 
-        state.complexes.unshift({
-          id: Date.now(),
-          dong,
-          apt,
-          lat: null,
-          lng: null,
-          area,
-          priceEok,
-          memo: memo || '관심 단지'
-        });
-        saveComplexes();
-        complexModal.classList.add('hidden');
-        e.target.reset();
-        renderComplexesTab();
-        showToast(`'${dong} ${apt}' 관심단지가 추가되었습니다.`);
+        if (editIdRaw) {
+          const id = Number(editIdRaw);
+          state.watchlist = state.watchlist.map(item =>
+            item.id === id ? { ...item, dong, area, apt, memo, customUrl } : item
+          );
+          showToast(`'${dong} ${apt}' 정보가 수정되었습니다.`);
+        } else {
+          state.watchlist.unshift({ id: Date.now(), dong, area, apt, memo, customUrl });
+          showToast(`'${dong} ${apt}' 관심단지가 추가되었습니다.`);
+        }
+
+        saveWatchlist();
+        modal.classList.add('hidden');
+        renderWatchlistTab();
       });
 
-      // Loan & Insurance Controls
+      // Tab 4 Loan & Insurance
       document.getElementById('syncBudgetToLoanBtn').addEventListener('click', () => syncMidpointBudgetToLoan(true));
-
-      const houseNoneBtn = document.getElementById('houseNoneBtn');
-      const houseOneBtn = document.getElementById('houseOneBtn');
-      houseNoneBtn.addEventListener('click', () => {
-        state.houseOwnership = 'none';
-        houseNoneBtn.className = 'px-3 py-1 rounded-md font-bold bg-navy-900 text-white transition';
-        houseOneBtn.className = 'px-3 py-1 rounded-md font-semibold text-slate-500 hover:text-navy-900 transition';
-        updateLoanAndInsurance('deposit');
-      });
-      houseOneBtn.addEventListener('click', () => {
-        state.houseOwnership = 'one';
-        houseOneBtn.className = 'px-3 py-1 rounded-md font-bold bg-navy-900 text-white transition';
-        houseNoneBtn.className = 'px-3 py-1 rounded-md font-semibold text-slate-500 hover:text-navy-900 transition';
-        updateLoanAndInsurance('deposit');
-      });
 
       document.getElementById('loanDepositRange').addEventListener('input', e => {
         document.getElementById('loanDepositInput').value = e.target.value;
@@ -1570,7 +1555,7 @@
     }
 
     window.onload = function () {
-      loadSavedSettings();
+      loadSavedState();
       initEvents();
       syncMidpointBudgetToLoan(false);
       renderAll();
