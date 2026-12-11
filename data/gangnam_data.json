@@ -1,6 +1,171 @@
 {
-  "updated_at": "2026-12-10 08:54 KST",
+  "updated_at": "2026-12-11 09:00 KST",
   "transactions": [
+    {
+      "id": "20261210_도곡동_럭키(963)_84.97_7_95000_0",
+      "date": "2026-12-10",
+      "dong": "도곡동",
+      "apt": "럭키(963)",
+      "area": 84.97,
+      "deposit": 95000,
+      "monthly": 0,
+      "floor": "7",
+      "type": "전세"
+    },
+    {
+      "id": "20261210_역삼동_래미안그레이튼_84.97_9_30000_480",
+      "date": "2026-12-10",
+      "dong": "역삼동",
+      "apt": "래미안그레이튼",
+      "area": 84.97,
+      "deposit": 30000,
+      "monthly": 480,
+      "floor": "9",
+      "type": "월세"
+    },
+    {
+      "id": "20261210_삼성동_삼성동센트럴아이파크_49.96_4_22100_59",
+      "date": "2026-12-10",
+      "dong": "삼성동",
+      "apt": "삼성동센트럴아이파크",
+      "area": 49.96,
+      "deposit": 22100,
+      "monthly": 59,
+      "floor": "4",
+      "type": "월세"
+    },
+    {
+      "id": "20261210_수서동_삼익_60_1_70000_0",
+      "date": "2026-12-10",
+      "dong": "수서동",
+      "apt": "삼익",
+      "area": 60.0,
+      "deposit": 70000,
+      "monthly": 0,
+      "floor": "1",
+      "type": "전세"
+    },
+    {
+      "id": "20261210_개포동_현대2_84.81_6_80000_140",
+      "date": "2026-12-10",
+      "dong": "개포동",
+      "apt": "현대2",
+      "area": 84.81,
+      "deposit": 80000,
+      "monthly": 140,
+      "floor": "6",
+      "type": "월세"
+    },
+    {
+      "id": "20261210_논현동_마일스디오빌_36.29_6_500_120",
+      "date": "2026-12-10",
+      "dong": "논현동",
+      "apt": "마일스디오빌",
+      "area": 36.29,
+      "deposit": 500,
+      "monthly": 120,
+      "floor": "6",
+      "type": "월세"
+    },
+    {
+      "id": "20261210_개포동_우성8_79.61_7_60000_200",
+      "date": "2026-12-10",
+      "dong": "개포동",
+      "apt": "우성8",
+      "area": 79.61,
+      "deposit": 60000,
+      "monthly": 200,
+      "floor": "7",
+      "type": "월세"
+    },
+    {
+      "id": "20261210_일원동_푸른마을아파트101동~111동_84.93_14_50000_230",
+      "date": "2026-12-10",
+      "dong": "일원동",
+      "apt": "푸른마을아파트101동~111동",
+      "area": 84.93,
+      "deposit": 50000,
+      "monthly": 230,
+      "floor": "14",
+      "type": "월세"
+    },
+    {
+      "id": "20261210_개포동_성원대치2단지아파트_49.86_13_54600_0",
+      "date": "2026-12-10",
+      "dong": "개포동",
+      "apt": "성원대치2단지아파트",
+      "area": 49.86,
+      "deposit": 54600,
+      "monthly": 0,
+      "floor": "13",
+      "type": "전세"
+    },
+    {
+      "id": "20261210_개포동_래미안블레스티지_59.967_4_85000_120",
+      "date": "2026-12-10",
+      "dong": "개포동",
+      "apt": "래미안블레스티지",
+      "area": 59.967,
+      "deposit": 85000,
+      "monthly": 120,
+      "floor": "4",
+      "type": "월세"
+    },
+    {
+      "id": "20261210_압구정동_현대7차(73~77,82,85동)_157.36_10_136500_168",
+      "date": "2026-12-10",
+      "dong": "압구정동",
+      "apt": "현대7차(73~77,82,85동)",
+      "area": 157.36,
+      "deposit": 136500,
+      "monthly": 168,
+      "floor": "10",
+      "type": "월세"
+    },
+    {
+      "id": "20261210_일원동_래미안 개포 루체하임_49.99_10_9840_91",
+      "date": "2026-12-10",
+      "dong": "일원동",
+      "apt": "래미안 개포 루체하임",
+      "area": 49.99,
+      "deposit": 9840,
+      "monthly": 91,
+      "floor": "10",
+      "type": "월세"
+    },
+    {
+      "id": "20261210_대치동_포스코더샵_139.54_6_190000_0",
+      "date": "2026-12-10",
+      "dong": "대치동",
+      "apt": "포스코더샵",
+      "area": 139.54,
+      "deposit": 190000,
+      "monthly": 0,
+      "floor": "6",
+      "type": "전세"
+    },
+    {
+      "id": "20261210_수서동_까치마을_49.5_12_26000_62",
+      "date": "2026-12-10",
+      "dong": "수서동",
+      "apt": "까치마을",
+      "area": 49.5,
+      "deposit": 26000,
+      "monthly": 62,
+      "floor": "12",
+      "type": "월세"
+    },
+    {
+      "id": "20261210_일원동_푸른마을아파트101동~111동_59.76_8_71400_0",
+      "date": "2026-12-10",
+      "dong": "일원동",
+      "apt": "푸른마을아파트101동~111동",
+      "area": 59.76,
+      "deposit": 71400,
+      "monthly": 0,
+      "floor": "8",
+      "type": "전세"
+    },
     {
       "id": "20261209_개포동_성원대치2단지아파트_39.53_8_46500_0",
       "date": "2026-12-09",
@@ -186,6 +351,116 @@
       "deposit": 14000,
       "monthly": 140,
       "floor": "9",
+      "type": "월세"
+    },
+    {
+      "id": "20261209_도곡동_아카데미스위트1_122.07_8_164000_0",
+      "date": "2026-12-09",
+      "dong": "도곡동",
+      "apt": "아카데미스위트1",
+      "area": 122.07,
+      "deposit": 164000,
+      "monthly": 0,
+      "floor": "8",
+      "type": "전세"
+    },
+    {
+      "id": "20261209_자곡동_강남자곡아이파크_74.97_3_73500_0",
+      "date": "2026-12-09",
+      "dong": "자곡동",
+      "apt": "강남자곡아이파크",
+      "area": 74.97,
+      "deposit": 73500,
+      "monthly": 0,
+      "floor": "3",
+      "type": "전세"
+    },
+    {
+      "id": "20261209_역삼동_역삼래미안_59.4_4_105000_0",
+      "date": "2026-12-09",
+      "dong": "역삼동",
+      "apt": "역삼래미안",
+      "area": 59.4,
+      "deposit": 105000,
+      "monthly": 0,
+      "floor": "4",
+      "type": "전세"
+    },
+    {
+      "id": "20261209_개포동_아람손프라자/비바빌_59.96_5_35280_0",
+      "date": "2026-12-09",
+      "dong": "개포동",
+      "apt": "아람손프라자/비바빌",
+      "area": 59.96,
+      "deposit": 35280,
+      "monthly": 0,
+      "floor": "5",
+      "type": "전세"
+    },
+    {
+      "id": "20261209_대치동_동부센트레빌_145.83_24_220000_460",
+      "date": "2026-12-09",
+      "dong": "대치동",
+      "apt": "동부센트레빌",
+      "area": 145.83,
+      "deposit": 220000,
+      "monthly": 460,
+      "floor": "24",
+      "type": "월세"
+    },
+    {
+      "id": "20261209_역삼동_역삼래미안_59.4_13_10000_338",
+      "date": "2026-12-09",
+      "dong": "역삼동",
+      "apt": "역삼래미안",
+      "area": 59.4,
+      "deposit": 10000,
+      "monthly": 338,
+      "floor": "13",
+      "type": "월세"
+    },
+    {
+      "id": "20261209_세곡동_세곡리엔파크(3단지)_49.74_11_8262_15",
+      "date": "2026-12-09",
+      "dong": "세곡동",
+      "apt": "세곡리엔파크(3단지)",
+      "area": 49.74,
+      "deposit": 8262,
+      "monthly": 15,
+      "floor": "11",
+      "type": "월세"
+    },
+    {
+      "id": "20261209_세곡동_세곡리엔파크(3단지)_59.97_11_5735_39",
+      "date": "2026-12-09",
+      "dong": "세곡동",
+      "apt": "세곡리엔파크(3단지)",
+      "area": 59.97,
+      "deposit": 5735,
+      "monthly": 39,
+      "floor": "11",
+      "type": "월세"
+    },
+    {
+      "id": "20261209_세곡동_강남엘에이치1단지_84.82_13_30000_210",
+      "date": "2026-12-09",
+      "dong": "세곡동",
+      "apt": "강남엘에이치1단지",
+      "area": 84.82,
+      "deposit": 30000,
+      "monthly": 210,
+      "floor": "13",
+      "type": "월세"
+    },
+    {
+      "id": "20261209_세곡동_세곡리엔파크(3단지)_59.97_8_9709_17",
+      "date": "2026-12-09",
+      "dong": "세곡동",
+      "apt": "세곡리엔파크(3단지)",
+      "area": 59.97,
+      "deposit": 9709,
+      "monthly": 17,
+      "floor": "8",
       "type": "월세"
     },
     {
@@ -530,6 +805,17 @@
       "type": "월세"
     },
     {
+      "id": "20261208_개포동_래미안블레스티지_59.967_4_130000_0",
+      "date": "2026-12-08",
+      "dong": "개포동",
+      "apt": "래미안블레스티지",
+      "area": 59.967,
+      "deposit": 130000,
+      "monthly": 0,
+      "floor": "4",
+      "type": "전세"
+    },
+    {
       "id": "20261207_도곡동_래미안도곡카운티_71.85_5_110000_175",
       "date": "2026-12-07",
       "dong": "도곡동",
@@ -836,6 +1122,50 @@
       "monthly": 260,
       "floor": "10",
       "type": "월세"
+    },
+    {
+      "id": "20261207_삼성동_삼성동센트럴아이파크_84.99_26_30000_600",
+      "date": "2026-12-07",
+      "dong": "삼성동",
+      "apt": "삼성동센트럴아이파크",
+      "area": 84.99,
+      "deposit": 30000,
+      "monthly": 600,
+      "floor": "26",
+      "type": "월세"
+    },
+    {
+      "id": "20261207_대치동_하이캐슬_84.06_5_125000_0",
+      "date": "2026-12-07",
+      "dong": "대치동",
+      "apt": "하이캐슬",
+      "area": 84.06,
+      "deposit": 125000,
+      "monthly": 0,
+      "floor": "5",
+      "type": "전세"
+    },
+    {
+      "id": "20261207_개포동_성원대치2단지아파트_49.86_14_21000_189",
+      "date": "2026-12-07",
+      "dong": "개포동",
+      "apt": "성원대치2단지아파트",
+      "area": 49.86,
+      "deposit": 21000,
+      "monthly": 189,
+      "floor": "14",
+      "type": "월세"
+    },
+    {
+      "id": "20261207_개포동_개포래미안포레스트_49.92_5_89700_0",
+      "date": "2026-12-07",
+      "dong": "개포동",
+      "apt": "개포래미안포레스트",
+      "area": 49.92,
+      "deposit": 89700,
+      "monthly": 0,
+      "floor": "5",
+      "type": "전세"
     },
     {
       "id": "20261206_자곡동_LH수서2단지아파트_36.6_2_17080_19",
@@ -1474,6 +1804,61 @@
       "monthly": 160,
       "floor": "2",
       "type": "월세"
+    },
+    {
+      "id": "20261205_개포동_개포자이프레지던스_114.9973_11_240000_0",
+      "date": "2026-12-05",
+      "dong": "개포동",
+      "apt": "개포자이프레지던스",
+      "area": 114.9973,
+      "deposit": 240000,
+      "monthly": 0,
+      "floor": "11",
+      "type": "전세"
+    },
+    {
+      "id": "20261205_세곡동_강남엘에이치1단지_59.89_13_80000_0",
+      "date": "2026-12-05",
+      "dong": "세곡동",
+      "apt": "강남엘에이치1단지",
+      "area": 59.89,
+      "deposit": 80000,
+      "monthly": 0,
+      "floor": "13",
+      "type": "전세"
+    },
+    {
+      "id": "20261205_일원동_푸른마을아파트101동~111동_84.93_6_54060_130",
+      "date": "2026-12-05",
+      "dong": "일원동",
+      "apt": "푸른마을아파트101동~111동",
+      "area": 84.93,
+      "deposit": 54060,
+      "monthly": 130,
+      "floor": "6",
+      "type": "월세"
+    },
+    {
+      "id": "20261205_대치동_한보미도맨션2_84.96_11_80000_120",
+      "date": "2026-12-05",
+      "dong": "대치동",
+      "apt": "한보미도맨션2",
+      "area": 84.96,
+      "deposit": 80000,
+      "monthly": 120,
+      "floor": "11",
+      "type": "월세"
+    },
+    {
+      "id": "20261205_역삼동_개나리래미안_59.7_8_120000_0",
+      "date": "2026-12-05",
+      "dong": "역삼동",
+      "apt": "개나리래미안",
+      "area": 59.7,
+      "deposit": 120000,
+      "monthly": 0,
+      "floor": "8",
+      "type": "전세"
     },
     {
       "id": "20261204_대치동_청원_78.73_2_68250_0",
@@ -2928,6 +3313,17 @@
       "type": "전세"
     },
     {
+      "id": "20261130_도곡동_럭키(963)_84.97_11_103000_0",
+      "date": "2026-11-30",
+      "dong": "도곡동",
+      "apt": "럭키(963)",
+      "area": 84.97,
+      "deposit": 103000,
+      "monthly": 0,
+      "floor": "11",
+      "type": "전세"
+    },
+    {
       "id": "20261129_삼성동_삼성동롯데캐슬킹덤_148_1_90000_400",
       "date": "2026-11-29",
       "dong": "삼성동",
@@ -3641,6 +4037,28 @@
       "monthly": 0,
       "floor": "4",
       "type": "전세"
+    },
+    {
+      "id": "20261128_삼성동_삼성동중앙하이츠빌리지_84.87_10_120000_20",
+      "date": "2026-11-28",
+      "dong": "삼성동",
+      "apt": "삼성동중앙하이츠빌리지",
+      "area": 84.87,
+      "deposit": 120000,
+      "monthly": 20,
+      "floor": "10",
+      "type": "월세"
+    },
+    {
+      "id": "20261128_삼성동_현대힐스테이트2단지_84.435_21_30000_420",
+      "date": "2026-11-28",
+      "dong": "삼성동",
+      "apt": "현대힐스테이트2단지",
+      "area": 84.435,
+      "deposit": 30000,
+      "monthly": 420,
+      "floor": "21",
+      "type": "월세"
     },
     {
       "id": "20261127_자곡동_강남자곡아이파크_74.97_6_20000_310",
@@ -4831,6 +5249,17 @@
       "type": "전세"
     },
     {
+      "id": "20261125_청담동_청담현대3차아파트_59.95_13_63000_0",
+      "date": "2026-11-25",
+      "dong": "청담동",
+      "apt": "청담현대3차아파트",
+      "area": 59.95,
+      "deposit": 63000,
+      "monthly": 0,
+      "floor": "13",
+      "type": "전세"
+    },
+    {
       "id": "20261124_논현동_신동아(22)_35.73_2_47000_0",
       "date": "2026-11-24",
       "dong": "논현동",
@@ -5433,6 +5862,17 @@
       "deposit": 194250,
       "monthly": 0,
       "floor": "23",
+      "type": "전세"
+    },
+    {
+      "id": "20261123_압구정동_현대65동(대림아크로빌아파트)_243.96_13_340000_0",
+      "date": "2026-11-23",
+      "dong": "압구정동",
+      "apt": "현대65동(대림아크로빌아파트)",
+      "area": 243.96,
+      "deposit": 340000,
+      "monthly": 0,
+      "floor": "13",
       "type": "전세"
     },
     {
@@ -10309,6 +10749,28 @@
       "type": "월세"
     },
     {
+      "id": "20261112_일원동_상록스타힐스_18.877_7_19646_0",
+      "date": "2026-11-12",
+      "dong": "일원동",
+      "apt": "상록스타힐스",
+      "area": 18.877,
+      "deposit": 19646,
+      "monthly": 0,
+      "floor": "7",
+      "type": "전세"
+    },
+    {
+      "id": "20261112_논현동_인본_30.94_3_1500_135",
+      "date": "2026-11-12",
+      "dong": "논현동",
+      "apt": "인본",
+      "area": 30.94,
+      "deposit": 1500,
+      "monthly": 135,
+      "floor": "3",
+      "type": "월세"
+    },
+    {
       "id": "20261111_역삼동_개나리푸르지오_84_17_70000_340",
       "date": "2026-11-11",
       "dong": "역삼동",
@@ -11308,6 +11770,28 @@
       "monthly": 0,
       "floor": "12",
       "type": "전세"
+    },
+    {
+      "id": "20261110_역삼동_한양럭스_46.08_7_3000_180",
+      "date": "2026-11-10",
+      "dong": "역삼동",
+      "apt": "한양럭스",
+      "area": 46.08,
+      "deposit": 3000,
+      "monthly": 180,
+      "floor": "7",
+      "type": "월세"
+    },
+    {
+      "id": "20261110_압구정동_한양1차(영동한양)_49.98_12_2000_230",
+      "date": "2026-11-10",
+      "dong": "압구정동",
+      "apt": "한양1차(영동한양)",
+      "area": 49.98,
+      "deposit": 2000,
+      "monthly": 230,
+      "floor": "12",
+      "type": "월세"
     },
     {
       "id": "20261109_도곡동_도곡렉슬_59.9818_2_40000_355",
@@ -12806,6 +13290,17 @@
       "type": "전세"
     },
     {
+      "id": "20261107_수서동_까치마을_34.44_5_5000_150",
+      "date": "2026-11-07",
+      "dong": "수서동",
+      "apt": "까치마을",
+      "area": 34.44,
+      "deposit": 5000,
+      "monthly": 150,
+      "floor": "5",
+      "type": "월세"
+    },
+    {
       "id": "20261106_자곡동_강남자곡아이파크_74.97_14_75000_15",
       "date": "2026-11-06",
       "dong": "자곡동",
@@ -13189,6 +13684,17 @@
       "monthly": 150,
       "floor": "13",
       "type": "월세"
+    },
+    {
+      "id": "20261106_압구정동_현대5차(71,72동)_82.23_2_89250_0",
+      "date": "2026-11-06",
+      "dong": "압구정동",
+      "apt": "현대5차(71,72동)",
+      "area": 82.23,
+      "deposit": 89250,
+      "monthly": 0,
+      "floor": "2",
+      "type": "전세"
     },
     {
       "id": "20261105_개포동_개포래미안포레스트_74_11_126000_0",
@@ -13928,6 +14434,17 @@
       "type": "월세"
     },
     {
+      "id": "20261102_도곡동_현대비젼21_34.995_14_2000_136",
+      "date": "2026-11-02",
+      "dong": "도곡동",
+      "apt": "현대비젼21",
+      "area": 34.995,
+      "deposit": 2000,
+      "monthly": 136,
+      "floor": "14",
+      "type": "월세"
+    },
+    {
       "id": "20261101_개포동_성원대치2단지아파트_39.53_13_50000_0",
       "date": "2026-11-01",
       "dong": "개포동",
@@ -13984,9 +14501,9 @@
       "pubDate": "Wed, 25 Nov 2026 08:00:00 GMT"
     },
     {
-      "title": "강남구, ‘8·3 세제개편’ 부동산 세금 해법 알려준다 - 강남포스트",
-      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5FNkMzdkVGdlk5LVhYZ0JMVWRSVmo2VVFxQXFXUjBSOVhNeEF0MWJDQUloTjczcmZEZTRCZDNCQzhHVHphUG9TYXdKbWRZQUs4ODAxQUFTUFk1SDZQSFA0R2NqZC1Wdw?oc=5",
-      "pubDate": "Mon, 17 Aug 2026 07:00:00 GMT"
+      "title": "세제개편에 술렁이는 강남…\"비거주 1주택 매도·실거주 문의\" - 연합뉴스",
+      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBtQXJBbV9iMkVuRnJTblhLc2NMZFV5QjdIM0tNODRCZUFnMTdadmdaUW50VnRqUUtIdG85SW9vR1FMbTNmWDNfZ2ZSLU9OZ1ZGZEc1MFBiMTVJNmfSAWBBVV95cUxPTTRuX1NZOVFpSVNKcDZkTUt3U2RJU0lqMG05NkRkYkF6dkx6c043WkdocDBiTThSVXhLdG1wbm5PSmE3V3laQnRkSTV6NUtMZ1BDZFk1YXo0VV9PRkR6WGE?oc=5",
+      "pubDate": "Tue, 04 Aug 2026 07:00:00 GMT"
     },
     {
       "title": "세제개편에 촉각…강남 주민들 '세금 공부' - 딜라이브뉴스",
@@ -13994,14 +14511,14 @@
       "pubDate": "Wed, 30 Sep 2026 07:00:00 GMT"
     },
     {
-      "title": "양도세ㆍ종부세 변화 한눈에, 강남구가 세제개편 짚어준다 - 강남내일신문",
-      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5FRm9BV0paRERjT0Rielp6eUNaZlgwMzRoZllFbXN5dGN0eW04TnRfZE01bnRoMzBWeFdvNERMQkc1TkdUZmZkOC1nU0R5Q0JjTWMwWHBibVpFc2VuclA4R0VVZnRRNktPcEtv?oc=5",
+      "title": "강남구, ‘8·3 세제개편’ 부동산 세금 해법 알려준다 - 강남포스트",
+      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5FNkMzdkVGdlk5LVhYZ0JMVWRSVmo2VVFxQXFXUjBSOVhNeEF0MWJDQUloTjczcmZEZTRCZDNCQzhHVHphUG9TYXdKbWRZQUs4ODAxQUFTUFk1SDZQSFA0R2NqZC1Wdw?oc=5",
       "pubDate": "Mon, 17 Aug 2026 07:00:00 GMT"
     },
     {
-      "title": "세제개편에 술렁이는 강남…\"비거주 1주택 매도·실거주 문의\" - 연합뉴스",
-      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBtQXJBbV9iMkVuRnJTblhLc2NMZFV5QjdIM0tNODRCZUFnMTdadmdaUW50VnRqUUtIdG85SW9vR1FMbTNmWDNfZ2ZSLU9OZ1ZGZEc1MFBiMTVJNmfSAWBBVV95cUxPTTRuX1NZOVFpSVNKcDZkTUt3U2RJU0lqMG05NkRkYkF6dkx6c043WkdocDBiTThSVXhLdG1wbm5PSmE3V3laQnRkSTV6NUtMZ1BDZFk1YXo0VV9PRkR6WGE?oc=5",
-      "pubDate": "Tue, 04 Aug 2026 07:00:00 GMT"
+      "title": "양도세ㆍ종부세 변화 한눈에, 강남구가 세제개편 짚어준다 - 강남내일신문",
+      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5FRm9BV0paRERjT0Rielp6eUNaZlgwMzRoZllFbXN5dGN0eW04TnRfZE01bnRoMzBWeFdvNERMQkc1TkdUZmZkOC1nU0R5Q0JjTWMwWHBibVpFc2VuclA4R0VVZnRRNktPcEtv?oc=5",
+      "pubDate": "Mon, 17 Aug 2026 07:00:00 GMT"
     },
     {
       "title": "부동산 세제 개편 ‘카오스’ - 매일경제",
@@ -14014,14 +14531,14 @@
       "pubDate": "Sun, 09 Aug 2026 07:00:00 GMT"
     },
     {
+      "title": "\"강남 집 오래 보유만 하면 손해\"…세금, 거주 중심으로 개편 - 한국경제",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE81UG5pOFo0U2N4T0pMVFdKUWFOajAxY0drLVBlNkhCbXo1NGpUOTBJaldWY3FVazJKVnlIYUFVeml0Q2Rrd2lHV0ZWcUxkeVh2R2c3NjdqaTBLdw?oc=5",
+      "pubDate": "Mon, 03 Aug 2026 07:00:00 GMT"
+    },
+    {
       "title": "부동산 세제개편의 역설, 강남은 급락하는데 강북은 20억원 아파트값 ‘키 맞추기’ - 산경일보",
       "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5JakpheGdsNUZYMVBrTWdCSEZjU2dVTndPejhxU1dkUm1ocHNCLWo1Q1FHbXJmOVZ0RWRNWm1wZVNFNFQ4cm12R1Q1X3BGQXVrak9hXzMxaUYxdGtUOTJBbEh6UEMxSmhiWWItRDFqWGo?oc=5",
       "pubDate": "Sun, 23 Aug 2026 07:00:00 GMT"
-    },
-    {
-      "title": "(부동산 세제 개편)\"세금보다 집값이 더 오른다\"…세제개편 발표에도 현장은 '덤덤' - 뉴스토마토",
-      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9GNFpwbW5OUndycTAwSlZGYzQwQUFoU21VTkFsZDBmRzFJX1gwazdVWWYyVy1XbkZOU2hVYWNKZ19aVjZhS0FOSVRNckJGdnJPQTMxb0JPUkdnOFd3c25KYQ?oc=5",
-      "pubDate": "Tue, 04 Aug 2026 07:00:00 GMT"
     }
   ]
 }
