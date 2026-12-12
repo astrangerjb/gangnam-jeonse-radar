@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12 08:58 KST",
+  "updated_at": "2026-12-13 08:56 KST",
   "transactions": [
     {
       "id": "20261211_대치동_대우아이빌명문가(891-23)_34.2_9_26000_0",
@@ -4556,6 +4556,28 @@
       "type": "전세"
     },
     {
+      "id": "20261128_일원동_한솔마을_84.73_3_70100_60",
+      "date": "2026-11-28",
+      "dong": "일원동",
+      "apt": "한솔마을",
+      "area": 84.73,
+      "deposit": 70100,
+      "monthly": 60,
+      "floor": "3",
+      "type": "월세"
+    },
+    {
+      "id": "20261128_일원동_우성7_84.06_1_78750_0",
+      "date": "2026-11-28",
+      "dong": "일원동",
+      "apt": "우성7",
+      "area": 84.06,
+      "deposit": 78750,
+      "monthly": 0,
+      "floor": "1",
+      "type": "전세"
+    },
+    {
       "id": "20261127_자곡동_강남자곡아이파크_74.97_6_20000_310",
       "date": "2026-11-27",
       "dong": "자곡동",
@@ -4894,6 +4916,17 @@
       "deposit": 10000,
       "monthly": 150,
       "floor": "11",
+      "type": "월세"
+    },
+    {
+      "id": "20261127_자곡동_LH수서2단지아파트_36.84_4_17465_18",
+      "date": "2026-11-27",
+      "dong": "자곡동",
+      "apt": "LH수서2단지아파트",
+      "area": 36.84,
+      "deposit": 17465,
+      "monthly": 18,
+      "floor": "4",
       "type": "월세"
     },
     {
@@ -7611,6 +7644,17 @@
       "deposit": 70000,
       "monthly": 60,
       "floor": "6",
+      "type": "월세"
+    },
+    {
+      "id": "20261120_압구정동_한양1차(영동한양)_91.21_1_10000_300",
+      "date": "2026-11-20",
+      "dong": "압구정동",
+      "apt": "한양1차(영동한양)",
+      "area": 91.21,
+      "deposit": 10000,
+      "monthly": 300,
+      "floor": "1",
       "type": "월세"
     },
     {
@@ -15165,9 +15209,19 @@
       "pubDate": "Mon, 17 Aug 2026 07:00:00 GMT"
     },
     {
+      "title": "[집중분석]민주당도 우려한 부동산 세제개편…장특공제‧종부세등 '도마위' - 더퍼블릭",
+      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE01MGVtRFBRR3UtYmxoQnNxdERVcmlLVUs5bGlhdy12UllmenlaLV9wMmZuZk5iWUdFRm04NUNJM1cteGFGUS1Qc3Fadk1KNmhNNzZ4Z0Nna1JxbjdSWmVpYm55NEVScHV0VlRz0gFvQVVfeXFMTU9jcmRBakp4amRqclE1dFk2R1VNRjhnNkhURDJIaUZmYUF2elBDS0Z5NmltTnNrVGktLWl6aDNvZTRteDFubXBuUmNzSVlHeWdIVmNqbmtCMV9oQW1UdlluQVRnNEJQYjFORVhReTVj?oc=5",
+      "pubDate": "Thu, 26 Nov 2026 08:00:00 GMT"
+    },
+    {
       "title": "세제개편에 술렁이는 강남…\"비거주 1주택 매도·실거주 문의\" - 연합뉴스",
       "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBtQXJBbV9iMkVuRnJTblhLc2NMZFV5QjdIM0tNODRCZUFnMTdadmdaUW50VnRqUUtIdG85SW9vR1FMbTNmWDNfZ2ZSLU9OZ1ZGZEc1MFBiMTVJNmfSAWBBVV95cUxPTTRuX1NZOVFpSVNKcDZkTUt3U2RJU0lqMG05NkRkYkF6dkx6c043WkdocDBiTThSVXhLdG1wbm5PSmE3V3laQnRkSTV6NUtMZ1BDZFk1YXo0VV9PRkR6WGE?oc=5",
       "pubDate": "Tue, 04 Aug 2026 07:00:00 GMT"
+    },
+    {
+      "title": "강남구 \"부동산 세금 설명회 1000명 몰려…장기보유자 경과규정 필요\" - 머니투데이",
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE11LXBXZ1hmdkhZTEhjUUZzWGNFVHlZeFpka3FDZDFnTjBsSmlDc3BjbFZEVlVkQXFwVXhnSERqYW40QUV0cnF2WDZOOU02YU1DcWM0RERuUjhBVjd0OTZaaHAwUmd3MUw1bnfSAW9BVV95cUxQa2FXTEREZGJSS2NnTXVkMkVxRTlEMlhldTlkMEtDWHVVN3JqeUZPYmNiSVJzeVo4eFFrSjVvUV9zX0dmNlpydWZxX0psaVZfR0pkMXlzcmN0LUVyR1M2QVFzYXJ1M00tYW5yUnRsZDA?oc=5",
+      "pubDate": "Tue, 29 Sep 2026 07:00:00 GMT"
     },
     {
       "title": "강남구, 9월 18일 ‘부동산 세금 설명회’…8·3 세제개편안 집중 해설 - Daily NTN",
@@ -15175,19 +15229,9 @@
       "pubDate": "Mon, 17 Aug 2026 07:00:00 GMT"
     },
     {
-      "title": "부동산 세제 개편 ‘카오스’ - 매일경제",
-      "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBtWUNaTnNBQ2pNNEhubmZEeVRuUVNiaEtCanlGT2JRWnZXVVJBVFFDSTVrcHVHZXBVNU1jNmg2aGNFX3FEeVpnbWgzS29jd3R3UVJBbg?oc=5",
-      "pubDate": "Fri, 14 Aug 2026 07:00:00 GMT"
-    },
-    {
-      "title": "세제개편에 강남 주택시장 요동…매물 늘고 전세는 잠겼다 - 조세일보",
-      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5kZWUxUlRZRHZIeTEwc3NHWXRZMGlMRjR2WVNTeDJ1c01ObnJEUkRfQUhwLUN6YlVBVHJvRVJQMGpocmFKZzJ1Zy1XUTNoaUt3N3ZKOWlFN0FVeXRGOHBZ?oc=5",
-      "pubDate": "Sun, 09 Aug 2026 07:00:00 GMT"
-    },
-    {
-      "title": "부동산 세제개편의 역설, 강남은 급락하는데 강북은 20억원 아파트값 ‘키 맞추기’ - 산경일보",
-      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5JakpheGdsNUZYMVBrTWdCSEZjU2dVTndPejhxU1dkUm1ocHNCLWo1Q1FHbXJmOVZ0RWRNWm1wZVNFNFQ4cm12R1Q1X3BGQXVrak9hXzMxaUYxdGtUOTJBbEh6UEMxSmhiWWItRDFqWGo?oc=5",
-      "pubDate": "Sun, 23 Aug 2026 07:00:00 GMT"
+      "title": "(부동산 세제 개편)\"세금보다 집값이 더 오른다\"…세제개편 발표에도 현장은 '덤덤' - 뉴스토마토",
+      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9GNFpwbW5OUndycTAwSlZGYzQwQUFoU21VTkFsZDBmRzFJX1gwazdVWWYyVy1XbkZOU2hVYWNKZ19aVjZhS0FOSVRNckJGdnJPQTMxb0JPUkdnOFd3c25KYQ?oc=5",
+      "pubDate": "Tue, 04 Aug 2026 07:00:00 GMT"
     }
   ]
 }
