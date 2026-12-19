@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19 08:22 KST",
+  "updated_at": "2026-12-20 08:20 KST",
   "transactions": [
     {
       "id": "20261218_일원동_목련타운_99.79_2_132000_0",
@@ -979,6 +979,17 @@
       "monthly": 80,
       "floor": "7",
       "type": "월세"
+    },
+    {
+      "id": "20261216_도곡동_우성4_152_7_140000_0",
+      "date": "2026-12-16",
+      "dong": "도곡동",
+      "apt": "우성4",
+      "area": 152.0,
+      "deposit": 140000,
+      "monthly": 0,
+      "floor": "7",
+      "type": "전세"
     },
     {
       "id": "20261215_율현동_강남한신휴플러스8단지_101.96_5_90000_0",
@@ -2376,6 +2387,17 @@
       "monthly": 260,
       "floor": "8",
       "type": "월세"
+    },
+    {
+      "id": "20261212_개포동_현대1차101동~106동_95_9_95000_0",
+      "date": "2026-12-12",
+      "dong": "개포동",
+      "apt": "현대1차101동~106동",
+      "area": 95.0,
+      "deposit": 95000,
+      "monthly": 0,
+      "floor": "9",
+      "type": "전세"
     },
     {
       "id": "20261211_대치동_대우아이빌명문가(891-23)_34.2_9_26000_0",
@@ -12245,6 +12267,17 @@
       "type": "월세"
     },
     {
+      "id": "20261119_대치동_현대1_84_13_15750_173",
+      "date": "2026-11-19",
+      "dong": "대치동",
+      "apt": "현대1",
+      "area": 84.0,
+      "deposit": 15750,
+      "monthly": 173,
+      "floor": "13",
+      "type": "월세"
+    },
+    {
       "id": "20261118_역삼동_이스턴오피스텔_15.25_15_7000_55",
       "date": "2026-11-18",
       "dong": "역삼동",
@@ -19532,6 +19565,11 @@
       "pubDate": "Mon, 03 Aug 2026 07:00:00 GMT"
     },
     {
+      "title": "[매경이코노미스트] 부동산세제 개편의 부작용 - 매일경제",
+      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE13VGExNTEwNHdSa2xrWUpsLUU0WnliV1JMS3ZoWndRcDlRaHFIaU80c3JGSkNaN1F1aWo4Z0Rwc3lPd1FDemlSbTlYbFF5cTNHdU5uS3hqRU5yazg?oc=5",
+      "pubDate": "Mon, 07 Dec 2026 08:00:00 GMT"
+    },
+    {
       "title": "양도세ㆍ종부세 변화 한눈에, 강남구가 세제개편 짚어준다 - 강남내일신문",
       "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5FRm9BV0paRERjT0Rielp6eUNaZlgwMzRoZllFbXN5dGN0eW04TnRfZE01bnRoMzBWeFdvNERMQkc1TkdUZmZkOC1nU0R5Q0JjTWMwWHBibVpFc2VuclA4R0VVZnRRNktPcEtv?oc=5",
       "pubDate": "Mon, 17 Aug 2026 07:00:00 GMT"
@@ -19545,11 +19583,6 @@
       "title": "(부동산 세제 개편)\"세금보다 집값이 더 오른다\"…세제개편 발표에도 현장은 '덤덤' - 뉴스토마토",
       "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9GNFpwbW5OUndycTAwSlZGYzQwQUFoU21VTkFsZDBmRzFJX1gwazdVWWYyVy1XbkZOU2hVYWNKZ19aVjZhS0FOSVRNckJGdnJPQTMxb0JPUkdnOFd3c25KYQ?oc=5",
       "pubDate": "Tue, 04 Aug 2026 07:00:00 GMT"
-    },
-    {
-      "title": "부동산 세제 개편 ‘카오스’ - 매일경제",
-      "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBtWUNaTnNBQ2pNNEhubmZEeVRuUVNiaEtCanlGT2JRWnZXVVJBVFFDSTVrcHVHZXBVNU1jNmg2aGNFX3FEeVpnbWgzS29jd3R3UVJBbg?oc=5",
-      "pubDate": "Fri, 14 Aug 2026 07:00:00 GMT"
     },
     {
       "title": "‘시가 30억 종부세’ 실거주 91만→76만원, 비거주 91만→318만원 - 한겨레",
