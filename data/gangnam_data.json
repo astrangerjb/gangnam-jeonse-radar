@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01 08:27 KST",
+  "updated_at": "2027-01-02 08:25 KST",
   "transactions": [
     {
       "id": "20261231_일원동_상록스타힐스_59.963_10_23766_162",
@@ -1837,6 +1837,17 @@
       "monthly": 120,
       "floor": "7",
       "type": "월세"
+    },
+    {
+      "id": "20261226_개포동_삼익대청아파트_51_8_45130_0",
+      "date": "2026-12-26",
+      "dong": "개포동",
+      "apt": "삼익대청아파트",
+      "area": 51.0,
+      "deposit": 45130,
+      "monthly": 0,
+      "floor": "8",
+      "type": "전세"
     },
     {
       "id": "20261225_도곡동_삼성래미안_122.81_18_165000_0",
@@ -28092,14 +28103,14 @@
       "pubDate": "Tue, 29 Dec 2026 03:29:49 GMT"
     },
     {
-      "title": "강남은 세금,비강남은 고금리…2027년 집값 셈법 달라진다 - 시사저널",
-      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBiWWQ5X3FTT2tkamgzV1NlcHRFMW5Ec2tSV2tZalJoVFlrUGtLcGE0WUFiZ3habnlvNkVmSjRDYktEN3ZmaWFwQWZ2NUlTRG1QWXY1Y2YtbTRaUU5qdjlUYkVZRlkwTWNqa3JqWm1uMNIBc0FVX3lxTFBNUHBVT1FPeTBYbFVDeXUtLUV2bnY3RERmN2VsbF9pSHJvbEgta0QtME0zTEtrdFBCWjNMa1IxdUVrVzB6MHJiTXJfci1OSDEtLUY0ZG10OG5tOFZVUEV6OW5NaHlSaU1FYjhwWlVrMUgzbms?oc=5",
-      "pubDate": "Sun, 27 Dec 2026 05:00:00 GMT"
-    },
-    {
       "title": "2027년 부동산 전망은? 실거주 중심 세제 개편 - 톱클래스",
       "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5JVFZycEljd0dUdWJ1ZXhuQUhMMFB1RkE3cW9pZ0pWRG1lY3BMZllTQ2wzMWJXanhoNjlZVnlYbURkOFJYVU5ad2RZOGlUOTN3UklJaVhlWWxMeWFEQ3hwR0F1SlNSTm9OMFNPZtIBcEFVX3lxTE8xNGw5ejM3eWpXTDFkUHNtWGcyeUhoRTZ1elRRVlpOalZzN2RqT1ZnOF90THJNVkZsUWVBMzVTOWlGTEdSYUhJS1dzYzhnbi15a0p2Si0tTFAybEpfeVZyQ0IyTDFqLXpkT2dlSzlzZDU?oc=5",
       "pubDate": "Wed, 09 Dec 2026 08:00:00 GMT"
+    },
+    {
+      "title": "강남은 세금,비강남은 고금리…2027년 집값 셈법 달라진다 - 시사저널",
+      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBiWWQ5X3FTT2tkamgzV1NlcHRFMW5Ec2tSV2tZalJoVFlrUGtLcGE0WUFiZ3habnlvNkVmSjRDYktEN3ZmaWFwQWZ2NUlTRG1QWXY1Y2YtbTRaUU5qdjlUYkVZRlkwTWNqa3JqWm1uMNIBc0FVX3lxTFBNUHBVT1FPeTBYbFVDeXUtLUV2bnY3RERmN2VsbF9pSHJvbEgta0QtME0zTEtrdFBCWjNMa1IxdUVrVzB6MHJiTXJfci1OSDEtLUY0ZG10OG5tOFZVUEV6OW5NaHlSaU1FYjhwWlVrMUgzbms?oc=5",
+      "pubDate": "Sun, 27 Dec 2026 05:00:00 GMT"
     },
     {
       "title": "강남 불패는 계속될까, 세제 개편과 부동산 - SPI - 상업용 부동산 콘텐츠 & 데이터 애널리틱스",
